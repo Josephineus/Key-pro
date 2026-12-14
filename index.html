@@ -846,7 +846,6 @@
         </div>
         <div class="flex items-center gap-2 flex-wrap mt-0.5">
           <span id="pass-translit" class="text-xs text-slate-500 font-mono"></span>
-          <span id="pass-domain-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">проверка домена...</span>
         </div>
       </div>
       <div class="text-right">
@@ -1079,38 +1078,6 @@
       { type: "gemini", url: "https://api.proxyapi.ru/google/v1beta/models/gemini-3.8-flash:generateContent", model: "gemini-3.8-flash" },
       { type: "gemini", url: "https://api.proxyapi.ru/v1beta/models/gemini-3.8-flash:generateContent", model: "gemini-3.8-flash" }
     ];
-
-    const domainStatusCache = new Map();
-
-    async function probeRuDomain(domain) {
-      const cleanDomain = String(domain || '').toLowerCase().trim();
-      if (!cleanDomain || !cleanDomain.endsWith('.ru')) return null;
-      if (domainStatusCache.has(cleanDomain)) return domainStatusCache.get(cleanDomain);
-      try {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 4500);
-        const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(cleanDomain)}&type=NS`, { signal: ctrl.signal });
-        clearTimeout(t);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const status = (data.Status === 3) ? 'free' : ((data.Status === 0 && Array.isArray(data.Answer) && data.Answer.length > 0) ? 'taken' : 'unknown');
-        domainStatusCache.set(cleanDomain, status);
-        return status;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function applyDomainBadge(el, status) {
-      if (!el || !status || status === 'unknown') return;
-      if (status === 'free') {
-        el.textContent = 'Свободен .RU';
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-      } else if (status === 'taken') {
-        el.textContent = 'Занят .RU';
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
-      }
-    }
 
     function getApiKey() {
       return (localStorage.getItem('kluch_proxyapi_key') || DEFAULT_PROXYAPI_KEY).trim();
@@ -1504,14 +1471,6 @@
         const domLink = document.getElementById('pass-domain-link');
         domLink.href = c.domainUrl;
         domLink.dataset.copyQuery = c.domainName;
-
-        const domBadge = document.getElementById('pass-domain-status');
-        domBadge.textContent = 'проверка домена...';
-        domBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
-        probeRuDomain(c.domainName).then(st => {
-          if (st && st !== 'unknown') applyDomainBadge(domBadge, st);
-          else domBadge.textContent = c.domainName;
-        });
 
         document.getElementById('pass-summary').textContent = c.humanSound.summary;
         document.getElementById('pass-bullets').innerHTML = c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('');
@@ -1918,7 +1877,6 @@
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
                     <span class="text-[11px] text-slate-400 font-mono font-medium">${escapeHtml(c.domainName)}</span>
-                    <span data-probe-domain="${escapeHtml(c.domainName)}" class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-400">...</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-1">
@@ -1985,7 +1943,7 @@
                     </svg>
                   </button>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${c.patentPurity.badge}">${c.patentPurity.label}</span>
-                  <span data-probe-domain="${escapeHtml(c.domainName)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${escapeHtml(c.domainName)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${escapeHtml(c.domainName)}</span>
                 </div>
                 <div class="text-xs text-amber-800 font-bold mt-1">${escapeHtml(c.mktuInfo.code)} — ${escapeHtml(c.mktuInfo.name)}</div>
                 <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(c.patentPurity.note)}</div>
@@ -2116,13 +2074,6 @@
         });
         document.querySelectorAll('.btn-to-compare').forEach(b => {
           b.onclick = (e) => this.sendToCompare(e.currentTarget.dataset.compareName);
-        });
-        document.querySelectorAll('[data-probe-domain]').forEach(el => {
-          const dom = el.dataset.probeDomain;
-          probeRuDomain(dom).then(st => {
-            if (st && st !== 'unknown') applyDomainBadge(el, st);
-            else el.remove();
-          });
         });
       }
 
