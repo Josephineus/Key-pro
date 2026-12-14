@@ -1,4 +1,4 @@
-html_code = r'''<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -104,6 +104,7 @@ html_code = r'''<!DOCTYPE html>
       box-shadow: 0 4px 12px -2px rgba(7, 21, 24, 0.25);
     }
 
+    /* Акробатика ключа без схлопывания в 0 */
     .key-stage-rig { perspective: 1200px; transform-style: preserve-3d; }
     @keyframes smoothAcrobaticKeyFix {
       0% { transform: translateY(0px) rotateZ(0deg) rotateY(0deg) scale(1); }
@@ -125,6 +126,7 @@ html_code = r'''<!DOCTYPE html>
     }
     .key-sync-shadow { animation: keyShadowSync4s 5.0s ease-in-out infinite; }
 
+    /* Стили рабочего терминала */
     #nemi-app {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #071518;
@@ -588,7 +590,7 @@ html_code = r'''<!DOCTYPE html>
           <div>
             <div class="flex items-center gap-2">
               <span class="text-base font-black tracking-tight text-white uppercase">КЛЮЧ</span>
-              <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full uppercase">Gemini 3.8 Flash</span>
+              <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full uppercase">AI-Синтез</span>
             </div>
             <span class="text-[9px] font-bold text-[#8EB69B] block tracking-wider uppercase">ОНОМАСТИЧЕСКИЙ СИНТЕЗАТОР</span>
           </div>
@@ -605,7 +607,7 @@ html_code = r'''<!DOCTYPE html>
         </div>
 
         <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
-          <button id="btn-api-settings" title="Настройка ключа ProxyAPI" class="text-xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/15 border border-amber-400/30 px-3 py-2.5 rounded-xl transition cursor-pointer">
+          <button id="btn-api-settings" title="Настройка API-ключа" class="text-xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/15 border border-amber-400/30 px-3 py-2.5 rounded-xl transition cursor-pointer">
             API
           </button>
           <button id="btn-export-csv" class="text-xs font-bold text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer flex-1 lg:flex-none justify-center">
@@ -614,11 +616,11 @@ html_code = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- Скрытая панель настройки API-ключа (чтобы не светить ключ в GitHub при желании) -->
+      <!-- Скрытая панель настройки API-ключа -->
       <div id="api-settings-panel" class="hidden mx-3 mb-3 p-4 rounded-2xl bg-[#061114] border border-amber-400/30 text-xs text-slate-300">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div class="flex-1">
-            <div class="font-bold text-amber-300 mb-1">Ключ ProxyAPI (модель google/gemini-3.8-flash)</div>
+            <div class="font-bold text-amber-300 mb-1">Ключ ProxyAPI (автоподбор: Gemini Flash / GPT-4o-mini)</div>
             <input id="api-key-input" type="password" class="w-full h-9 px-3 rounded-lg bg-white/10 border border-white/20 text-white font-mono text-xs outline-none focus:border-amber-400" placeholder="sk-...">
           </div>
           <div class="flex items-center gap-2 sm:pt-4">
@@ -656,7 +658,7 @@ html_code = r'''<!DOCTYPE html>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Чем занимается проект / компания</label>
-                <input id="cr-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: логистика, волонтёрский центр, IT">
+                <input id="cr-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: приют для животных, пекарня, логистика">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Категория в Роспатенте (МКТУ)</label>
@@ -665,10 +667,10 @@ html_code = r'''<!DOCTYPE html>
                   <option value="37">Класс 37 · Строительство, техника, монтаж</option>
                   <option value="39">Класс 39 · Транспорт, логистика, склад</option>
                   <option value="42">Класс 42 · IT, софт, разработка, облачные сервисы</option>
-                  <option value="44">Класс 44 · Медицинские центры и клиники</option>
-                  <option value="43">Класс 43 · Общепит, кофейни, рестораны</option>
+                  <option value="44">Класс 44 · Медицина, ветеринария и уход</option>
+                  <option value="43">Класс 43 · Общепит, кофейни, пекарни, рестораны</option>
                   <option value="35">Класс 35 · Торговля, маркетплейсы, реклама</option>
-                  <option value="41">Класс 41 / 45 · Образование и общественные проекты</option>
+                  <option value="41">Класс 41 / 45 · Образование, культура и соцпроекты</option>
                 </select>
               </div>
               <div class="md:col-span-3">
@@ -1055,15 +1057,19 @@ html_code = r'''<!DOCTYPE html>
   }
 </script>
 
-<!-- СКРИПТ: ДВИЖОК ОНОМАСТИКИ И GEMINI 3.8 FLASH -->
+<!-- СКРИПТ: ДВИЖОК ОНОМАСТИКИ И AI-СИНТЕЗАТОР -->
 <script>
   (function() {
     'use strict';
 
-    // Приоритет у ключа, сохранённого в браузере, иначе используется базовый
     const DEFAULT_PROXYAPI_KEY = "sk-769EvNZZ1rBLanX2ZgQ4gTcXsoiobl0g";
     const PROXYAPI_ENDPOINT = "https://api.proxyapi.ru/openai/v1/chat/completions";
-    const AI_MODEL = "google/gemini-3.8-flash";
+    // Каскад моделей: если первая недоступна на шлюзе, автоматически сработает следующая
+    const AI_MODEL_CHAIN = [
+      "google/gemini-2.5-flash",
+      "gpt-4o-mini",
+      "gpt-4o"
+    ];
 
     function getApiKey() {
       return (localStorage.getItem('kluch_proxyapi_key') || DEFAULT_PROXYAPI_KEY).trim();
@@ -1083,7 +1089,6 @@ html_code = r'''<!DOCTYPE html>
     const VOWELS_RU = new Set(Array.from('аеиоуыэюя'));
     const CONSONANTS_RU = new Set(Array.from('бвгджзйклмнпрстфхцчшщ'));
     const SONORANTS_SOFT_RU = new Set(Array.from('лмнрйчщв'));
-    const HARD_STOPS_RU = new Set(Array.from('ктпбдгр'));
 
     // Стоп-слова канцелярита и штампов (ст. 1483 ГК РФ и ФЗ № 53-ФЗ)
     const BUREAUCRATIC_PATTERNS = [
@@ -1094,13 +1099,18 @@ html_code = r'''<!DOCTYPE html>
       /координац/i, /компетенц/i, /добровольч/i, /развит/i, /поддержк/i
     ];
 
-    // Известные образные метафоры
+    // Расширенный словарь известных образных метафор (чтобы ни одна метафора не потерялась)
     const KNOWN_METAPHORS = new Set([
       'точка', 'берег', 'причал', 'исток', 'тракт', 'маяк', 'самокат',
       'островок', 'сплав', 'знание', 'среда', 'вектор', 'атлант', 'опора',
       'зенит', 'ярус', 'блик', 'светло', 'фарфор', 'ясно', 'зерно', 'жернов',
       'квант', 'ядро', 'вершина', 'поток', 'сфера', 'рубеж', 'гранит', 'ладья',
-      'росток', 'компас', 'штурвал', 'пристань', 'гавань', 'очаг', 'улей', 'нить'
+      'росток', 'компас', 'штурвал', 'пристань', 'гавань', 'очаг', 'улей', 'нить',
+      'купол', 'свод', 'мост', 'ключ', 'порог', 'кров', 'гнездо', 'тепло',
+      'искра', 'луч', 'колос', 'хлеб', 'сливки', 'корица', 'мята', 'шафран',
+      'весы', 'щит', 'кодекс', 'право', 'устав', 'грань', 'парус', 'ветер',
+      'кедр', 'сосна', 'янтарь', 'жемчуг', 'аккорд', 'ритм', 'пульс', 'дыхание',
+      'ладонь', 'крыло', 'верность', 'забота', 'радуга', 'солнце', 'роса', 'ручей'
     ]);
 
     function hasHeavyConsonantCluster(cleanWord) {
@@ -1159,15 +1169,21 @@ html_code = r'''<!DOCTYPE html>
     };
 
     const HumanSoundAnalyzer = {
-      analyze(word, raw) {
+      analyze(word, raw, customNote = '') {
         const w = letters(word).toLowerCase();
         const bullets = [];
 
         const hasR = w.includes('р');
         const sonors = [...new Set(w.split('').filter(ch => 'лмнйчщв'.includes(ch)))];
         const stops = [...new Set(w.split('').filter(ch => 'ктпбдг'.includes(ch)))];
+        const softVowels = [...new Set(w.split('').filter(ch => 'еиюя'.includes(ch)))];
+        const openVowels = [...new Set(w.split('').filter(ch => 'аоу'.includes(ch)))];
         const isLong = w.length > 9 || /\s|-/.test(raw);
         const hasCluster = hasHeavyConsonantCluster(w);
+
+        if (customNote) {
+          bullets.push(escapeHtml(customNote));
+        }
 
         if (isLong) {
           bullets.push(`<b>Перегруз памяти (закон Миллера):</b> длина ${w.length} букв превышает порог мгновенного считывания (5–7 букв).`);
@@ -1175,17 +1191,40 @@ html_code = r'''<!DOCTYPE html>
         if (hasCluster) {
           bullets.push(`<b>Сложная артикуляция:</b> стык из 3+ согласных подряд затрудняет «тест диктовки» по телефону.`);
         }
-        if (hasR && !isLong) bullets.push(`Рычащий звук <b>[Р]</b> сообщает решительность, силу и деловой драйв.`);
-        if (stops.length) bullets.push(`Твердые согласные <b>[${stops.join(', ').toUpperCase()}]</b> создают крепкий каркас стабильности.`);
-        if (sonors.length) bullets.push(`Мягкие и сонорные <b>[${sonors.join(', ').toUpperCase()}]</b> формируют доверие, тепло и комфорт на слух.`);
-        if (w.includes('а') || w.includes('я')) bullets.push(`Широкие гласные <b>[А/Я]</b> дают ощущение масштаба и уверенности.`);
-        if (w.includes('и') || w.includes('е')) bullets.push(`Звонкие <b>[И/Е]</b> придают современный, ясный оттенок.`);
+        if (stops.length) {
+          bullets.push(`Твердые согласные <b>[${stops.join(', ').toUpperCase()}]</b> создают крепкий, собранный контур слова.`);
+        }
+        if (sonors.length) {
+          bullets.push(`Сонорные и плавные <b>[${sonors.join(', ').toUpperCase()}]</b> обеспечивают лёгкость произношения и доверие на слух.`);
+        }
+        if (hasR && !isLong) {
+          bullets.push(`Звук <b>[Р]</b> добавляет энергию, динамику и выразительный акцент.`);
+        }
+        if (openVowels.length && !isLong) {
+          bullets.push(`Открытые гласные <b>[${openVowels.join(', ').toUpperCase()}]</b> придают объём, тепло и масштаб.`);
+        } else if (softVowels.length && !isLong) {
+          bullets.push(`Светлые гласные <b>[${softVowels.join(', ').toUpperCase()}]</b> сообщают ясность, лёгкость и современный тон.`);
+        }
 
-        let summary = 'Уверенность и надежность';
-        if (isLong) summary = 'Канцелярский перегруз, тяжело запомнить';
-        else if (sonors.length > stops.length) summary = 'Дружелюбный, заботливый и мягкий тон';
-        else if (hasR && stops.length >= 1) summary = 'Лидерство, напор, твердый фундамент';
-        else if (stops.length >= 2) summary = 'Точность, контроль, строгий порядок';
+        // Уникальное, осмысленное резюме звучания по методике А. П. Журавлёва
+        let summary = 'Гармоничный баланс силы и ясности';
+        if (isLong) {
+          summary = 'Канцелярский перегруз, тяжело запомнить';
+        } else if (w.endsWith('а') && softVowels.length >= 1 && sonors.length >= 1) {
+          summary = 'Мягкое доверие, забота и открытость';
+        } else if (sonors.length > stops.length && openVowels.includes('о')) {
+          summary = 'Тёплый, душевный и располагающий тон';
+        } else if (sonors.length > stops.length) {
+          summary = 'Дружелюбный, гармоничный и лёгкий тон';
+        } else if (hasR && stops.length >= 2) {
+          summary = 'Лидерство, напор и твёрдый фундамент';
+        } else if (hasR && stops.length === 1) {
+          summary = 'Динамика, энергия и уверенный импульс';
+        } else if (stops.length >= 2 && softVowels.includes('и')) {
+          summary = 'Технологическая точность и ясность';
+        } else if (stops.length >= 2) {
+          summary = 'Собранность, надёжность и порядок';
+        }
 
         return { summary, bullets: bullets.slice(0, 3) };
       }
@@ -1194,23 +1233,26 @@ html_code = r'''<!DOCTYPE html>
     const NamingScorer = {
       detectMKTU(industryStr, wordName) {
         const text = `${industryStr} ${wordName}`.toLowerCase();
-        if (/(строит|монтаж|ремонт|кран|вышк|производств|завод|металл|опор|техник)/i.test(text)) {
-          return { code: 'Класс 37', name: 'Строительство, техника и монтаж', desc: 'Аренда строительного оборудования и монтаж' };
+        if (/(строит|монтаж|ремонт|кран|вышк|производств|завод|металл|опор|техник|архитект)/i.test(text)) {
+          return { code: 'Класс 37', name: 'Строительство, техника и монтаж', desc: 'Строительные работы, оборудование и монтаж' };
         }
         if (/(логист|транспорт|доставк|груз|склад|перевоз|тракт)/i.test(text)) {
           return { code: 'Класс 39', name: 'Логистика и перевозки', desc: 'Транспортировка, хранение, перевозки' };
         }
-        if (/(стомат|зуб|клиник|медицин|врач|улыбк|лечен|здоровье)/i.test(text)) {
-          return { code: 'Класс 44', name: 'Медицина и здоровье', desc: 'Медицинская деятельность и гигиена' };
+        if (/(стомат|зуб|клиник|медицин|врач|улыбк|лечен|здоровье|ветерин|животн|приют)/i.test(text)) {
+          return { code: 'Класс 44', name: 'Медицина, уход и ветеринария', desc: 'Медицинская помощь, уход и реабилитация' };
         }
         if (/(it|софт|код|платформ|ии|безопасн|финтех|данн|программ|api|банк)/i.test(text)) {
           return { code: 'Класс 42 / 36', name: 'IT, финансы и разработка', desc: 'Программное обеспечение и финансовые сервисы' };
         }
-        if (/(кофе|еда|ресторан|кафе|пекарн|выпеч|бар|чай)/i.test(text)) {
-          return { code: 'Класс 43', name: 'Общепит и кофейни', desc: 'Кофейни, рестораны, доставка еды' };
+        if (/(кофе|еда|ресторан|кафе|пекарн|выпеч|бар|чай|сыр|кондитер|кулинар)/i.test(text)) {
+          return { code: 'Класс 43', name: 'Общепит, пекарни и гастрономия', desc: 'Кофейни, пекарни, рестораны и общепит' };
         }
-        if (/(соц|волонтер|благотвор|молодеж|просвет|помощ|обществен|город)/i.test(text)) {
-          return { code: 'Класс 41 / 45', name: 'Общественные и социальные проекты', desc: 'Просвещение, поддержка и социальные инициативы' };
+        if (/(соц|волонтер|благотвор|молодеж|просвет|помощ|обществен|город|дет|сад|школ|курсы|образов)/i.test(text)) {
+          return { code: 'Класс 41 / 45', name: 'Образование и социальные проекты', desc: 'Просвещение, помощь и общественные инициативы' };
+        }
+        if (/(юрид|право|адвокат|суд|закон|нотариус)/i.test(text)) {
+          return { code: 'Класс 45', name: 'Юридические и правовые услуги', desc: 'Правовая защита и сопровождение' };
         }
         return { code: 'Класс 35', name: 'Торговля и услуги', desc: 'Продажи, дистрибуция и реклама' };
       },
@@ -1221,7 +1263,6 @@ html_code = r'''<!DOCTYPE html>
         const len = clean.length || 1;
         const wordCount = raw.split(/[\s-]+/).filter(Boolean).length;
 
-        // Проверка на штампы / описательность по ст. 1483 ГК РФ
         const matchedStamp = BUREAUCRATIC_PATTERNS.some(rx => rx.test(raw));
         const isTooLong = len > 9 || wordCount > 1;
         const hasCluster = hasHeavyConsonantCluster(clean);
@@ -1232,15 +1273,14 @@ html_code = r'''<!DOCTYPE html>
           if (SONORANTS_SOFT_RU.has(ch)) sonorants++;
         }
 
-        // Реальный расчёт индекса на основе правил исследования (Миллер + Журавлёв + ГК РФ)
         let score = 68;
-        if (len >= 4 && len <= 7 && wordCount === 1) score += 16; // Оптимум закона Миллера (7±2)
+        if (len >= 4 && len <= 7 && wordCount === 1) score += 16;
         else if (len === 8 && wordCount === 1) score += 10;
         else if (len > 12 || wordCount >= 3) score -= 28;
         else if (len > 9 || wordCount === 2) score -= 16;
 
         const vowelRatio = vowels / len;
-        if (vowelRatio >= 0.33 && vowelRatio <= 0.6) score += 7; // Сбалансированная слоговая структура
+        if (vowelRatio >= 0.33 && vowelRatio <= 0.6) score += 7;
         score += Math.min(6, Math.round((sonorants / len) * 14));
         if (VOWELS_RU.has(clean[clean.length - 1])) score += 2;
         if (hasCluster) score -= 9;
@@ -1248,7 +1288,7 @@ html_code = r'''<!DOCTYPE html>
 
         score = Math.max(24, Math.min(score, 98));
 
-        const humanSound = HumanSoundAnalyzer.analyze(clean, raw);
+        const humanSound = HumanSoundAnalyzer.analyze(clean, raw, meta.phoneticNote || '');
         const palette = BrandColorEngine.getPalette(clean);
         const translitStr = TranslitEngine.convert(clean);
 
@@ -1256,30 +1296,36 @@ html_code = r'''<!DOCTYPE html>
           ? { code: `Класс ${meta.manualMktu}`, name: 'Выбранная сфера', desc: 'Категория для регистрации в Роспатенте' }
           : this.detectMKTU(meta.industry || '', raw);
 
+        const isMetaphor = meta.type === 'metaphor' || KNOWN_METAPHORS.has(clean);
+
         let patentPurity;
         if (matchedStamp || isTooLong) {
           patentPurity = {
+            strategyLabel: 'Описательный штамп',
             label: 'Риск отказа (ст. 1483 ГК РФ)',
             badge: 'bg-rose-50 text-rose-800 border-rose-200',
             note: 'Обозначение содержит описательные штампы или перегружено словами. Высокий риск отказа Роспатента из-за отсутствия различительной способности.'
           };
-        } else if (meta.type === 'metaphor' || KNOWN_METAPHORS.has(clean)) {
+        } else if (isMetaphor) {
           patentPurity = {
-            label: 'Охраноспособная метафора',
+            strategyLabel: 'Метафора',
+            label: 'Метафора · ст. 1483 ГК РФ',
             badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
             note: 'Общеупотребительное русское слово со сдвигом контекста. Не описывает услугу напрямую и легко регистрируется как товарный знак.'
           };
         } else {
           patentPurity = {
-            label: 'Легко зарегистрировать',
-            badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-            note: 'Благозвучное авторское слово длиной в пределах закона Миллера. Максимальные шансы на регистрацию товарного знака.'
+            strategyLabel: 'Неологизм',
+            label: 'Неологизм · ст. 1483 ГК РФ',
+            badge: 'bg-amber-50 text-amber-900 border-amber-200',
+            note: 'Благозвучное авторское слово длиной в пределах закона Миллера (7±2). Высокая различительная способность для Роспатента.'
           };
         }
 
         return {
           name: raw,
           clean,
+          type: isMetaphor ? 'metaphor' : 'neologism',
           slogan: meta.slogan || '',
           expectation: meta.expectation || (matchedStamp ? 'Канцелярское восприятие, низкое доверие' : 'Ясность, надёжность и доверие'),
           totalIndex: score,
@@ -1377,13 +1423,17 @@ html_code = r'''<!DOCTYPE html>
 
       generatePhonemeMatrix() {
         const pos = norm(document.getElementById('cr-positioning').value || 'солидный');
+        const ind = norm(document.getElementById('cr-industry').value || '');
+        const text = `${pos} ${ind}`;
         const cont = document.getElementById('cr-formula-container');
         cont.classList.remove('hidden');
         
         let desc = "По методике А. П. Журавлёва для бизнеса, логистики и строительства лучше всего работают твёрдые звуки [Т, Р, К, П, Г] — они создают ощущение силы, прочности и надёжности.";
-        if (pos.includes('уют') || pos.includes('тепл') || pos.includes('мягк') || pos.includes('забот') || pos.includes('соц')) {
-          desc = "По методике А. П. Журавлёва для социальных, медицинских и тёплых проектов лучше использовать мягкие и сонорные звуки [Л, М, Н’, Ч’, В] и открытые гласные [А, О, Е] — они вызывают доверие и спокойствие.";
-        } else if (pos.includes('эко') || pos.includes('природ') || pos.includes('свеж') || pos.includes('эстет')) {
+        if (/(уют|тепл|мягк|забот|соц|дет|приют|животн|волонтер|помощ|медиц|клиник)/.test(text)) {
+          desc = "По методике А. П. Журавлёва для социальных, детских, медицинских и тёплых проектов лучше использовать мягкие и сонорные звуки [Л, М, Н’, Ч’, В] и открытые гласные [А, О, Е] — они вызывают доверие, заботу и спокойствие.";
+        } else if (/(кофе|пекар|сыр|еда|кафе|вкус|гастро)/.test(text)) {
+          desc = "Для гастрономии, пекарен и кофеен лучше всего подходят звонкие и объёмные звуки [Ж, Р, М, Л, В] с гласными [О, А, Е] — они вызывают ассоциации с ремеслом, теплом и насыщенным вкусом.";
+        } else if (/(эко|природ|свеж|эстет|свет|красот)/.test(text)) {
           desc = "Для эстетических и природных проектов идеально подойдут светлые звуки [В, Л, С, Р] и гласные [И, Е, А] — они создают ощущение чистоты, лёгкости и порядка.";
         }
 
@@ -1396,32 +1446,33 @@ html_code = r'''<!DOCTYPE html>
         `;
       }
 
-      // Проверка качества сгенерированного ИИ варианта (отсекаем белиберду и англицизмы)
       isValidCandidate(item) {
         if (!item || !item.name) return false;
         const raw = String(item.name).trim();
-        if (!/^[А-ЯЁа-яё]{4,8}$/.test(raw)) return false; // строго 1 русское слово 4-8 букв
+        if (!/^[А-ЯЁа-яё]{4,8}$/.test(raw)) return false;
         const clean = letters(raw);
-        if (hasHeavyConsonantCluster(clean)) return false; // запрет 3+ согласных подряд
-        if (BUREAUCRATIC_PATTERNS.some(rx => rx.test(clean))) return false; // запрет канцелярита
-        // Проверка наличия хотя бы 2 гласных
+        if (hasHeavyConsonantCluster(clean)) return false;
+        if (BUREAUCRATIC_PATTERNS.some(rx => rx.test(clean))) return false;
         const vCount = clean.split('').filter(ch => VOWELS_RU.has(ch)).length;
         if (vCount < 2) return false;
         return true;
       }
 
+      // Умный тематический резерв (работает даже при отсутствии сети, подстраиваясь под сферу запроса)
       getFallbackItems(kw, ind, pos, mktu) {
         const t = `${kw} ${ind} ${pos} ${mktu}`.toLowerCase();
-        if (/(строит|кран|вышк|подъем|монтаж|металл|37)/.test(t)) {
+        const topicShort = (ind || kw || 'вашего проекта').trim();
+
+        if (/(строит|кран|вышк|подъем|монтаж|металл|архитект|ремонт|37)/.test(t)) {
           return [
             { name: "Атлант", type: "metaphor", slogan: "Опора грандиозных строек", expectation: "Колоссальная надёжность" },
             { name: "Зенит", type: "metaphor", slogan: "Точный подъём на высоту", expectation: "Безопасность и масштаб" },
             { name: "Ярус", type: "metaphor", slogan: "Уверенный шаг к новой высоте", expectation: "Надёжная фиксация" },
-            { name: "Опора", type: "metaphor", slogan: "Фундамент ваших решений", expectation: "Железная стабильность" },
             { name: "Гранит", type: "metaphor", slogan: "Прочность в каждой детали", expectation: "Долговечность и сила" },
             { name: "Нордис", type: "neologism", slogan: "Стойкость в любых условиях", expectation: "Промышленный стандарт" },
-            { name: "Вектум", type: "neologism", slogan: "Точная траектория подъёма", expectation: "Абсолютный контроль" },
-            { name: "Ротор", type: "metaphor", slogan: "Мощный импульс вашего объекта", expectation: "Высокая производительность" }
+            { name: "Вектум", type: "neologism", slogan: "Точная траектория работ", expectation: "Абсолютный контроль" },
+            { name: "Аркон", type: "neologism", slogan: "Геометрия прочных решений", expectation: "Инженерная точность" },
+            { name: "Монолит", type: "neologism", slogan: "Фундамент на десятилетия", expectation: "Устойчивость и мощь" }
           ];
         }
         if (/(стомат|зуб|улыбк|клиник|медиц|здоров|44)/.test(t)) {
@@ -1433,31 +1484,55 @@ html_code = r'''<!DOCTYPE html>
             { name: "Верида", type: "neologism", slogan: "Медицина искреннего доверия", expectation: "Абсолютная безопасность" },
             { name: "Леома", type: "neologism", slogan: "Современная культура здоровья", expectation: "Мягкий комфорт" },
             { name: "Селина", type: "neologism", slogan: "Бережная забота каждый день", expectation: "Спокойствие и уют" },
-            { name: "Авеста", type: "neologism", slogan: "Естественная красота улыбки", expectation: "Высокая экспертиза" }
+            { name: "Авеста", type: "neologism", slogan: "Естественная гармония заботы", expectation: "Высокая экспертиза" }
           ];
         }
-        if (/(кофе|еда|кафе|пекар|вкус|выпеч|чай|43)/.test(t)) {
+        if (/(приют|животн|собак|кошк|питом|зоо|ветерин)/.test(t)) {
           return [
-            { name: "Жернов", type: "metaphor", slogan: "Ремесло честной обжарки", expectation: "Традиция и глубина вкуса" },
+            { name: "Ладонь", type: "metaphor", slogan: "Тепло и защита для каждого хвоста", expectation: "Забота и безопасность" },
+            { name: "Кров", type: "metaphor", slogan: "Надёжный дом и верные руки", expectation: "Защита и уют" },
+            { name: "Причал", type: "metaphor", slogan: "Гавань спасения и добрых рук", expectation: "Спасение и доверие" },
+            { name: "Верность", type: "metaphor", slogan: "Там, где каждый обретает семью", expectation: "Преданность и тепло" },
+            { name: "Мирана", type: "neologism", slogan: "Бережная забота о питомцах", expectation: "Спокойствие и добро" },
+            { name: "Амигос", type: "neologism", slogan: "Друзья, которые всегда рядом", expectation: "Открытость и участие" },
+            { name: "Ласкара", type: "neologism", slogan: "Светлый дом для четвероногих", expectation: "Нежность и уход" },
+            { name: "Верида", type: "neologism", slogan: "Искренняя помощь без границ", expectation: "Доверие и участие" }
+          ];
+        }
+        if (/(кофе|еда|кафе|пекар|вкус|выпеч|чай|сыр|кондитер|43)/.test(t)) {
+          return [
+            { name: "Жернов", type: "metaphor", slogan: "Ремесло честного вкуса", expectation: "Традиция и глубина" },
             { name: "Очаг", type: "metaphor", slogan: "Место тёплых встреч в городе", expectation: "Уют и гостеприимство" },
-            { name: "Зерно", type: "metaphor", slogan: "Суть настоящего вкуса", expectation: "Натуральность и качество" },
+            { name: "Зерно", type: "metaphor", slogan: "Суть настоящего ремесла", expectation: "Натуральность и качество" },
             { name: "Корица", type: "metaphor", slogan: "Тёплый аромат вашего утра", expectation: "Домашний комфорт" },
             { name: "Мелиса", type: "neologism", slogan: "Мягкий ритм городского дня", expectation: "Спокойствие и тепло" },
             { name: "Арома", type: "neologism", slogan: "Искусство утреннего ритуала", expectation: "Бодрость и эстетика" },
-            { name: "Веста", type: "metaphor", slogan: "Свет и тепло каждой чашки", expectation: "Душевная атмосфера" },
-            { name: "Крема", type: "neologism", slogan: "Идеальный баланс вкуса", expectation: "Премиальный напиток" }
+            { name: "Бриоша", type: "neologism", slogan: "Свежая выпечка с любовью", expectation: "Нежность и вкус" },
+            { name: "Крема", type: "neologism", slogan: "Идеальный баланс вкуса", expectation: "Премиальное качество" }
           ];
         }
-        if (/(соц|волонтер|помощ|благотвор|молодеж|обществен|город|просвет|41|45)/.test(t)) {
+        if (/(соц|волонтер|помощ|благотвор|молодеж|обществен|город|просвет|дет|сад|школ|41|45)/.test(t)) {
           return [
             { name: "Причал", type: "metaphor", slogan: "Надёжная гавань поддержки", expectation: "Забота, защита и участие" },
             { name: "Исток", type: "metaphor", slogan: "Начало добрых перемен", expectation: "Искренность и энергия" },
             { name: "Маяк", type: "metaphor", slogan: "Ориентир там, где нужна помощь", expectation: "Спасение и доверие" },
-            { name: "Среда", type: "metaphor", slogan: "Живое пространство для людей", expectation: "Открытость и развитие" },
-            { name: "Ладья", type: "metaphor", slogan: "Вместе к общей цели", expectation: "Единство и взаимовыручка" },
             { name: "Росток", type: "metaphor", slogan: "Поддержка новых инициатив", expectation: "Рост и будущее" },
             { name: "Мирана", type: "neologism", slogan: "Культура бережного диалога", expectation: "Тепло и уважение" },
-            { name: "Солара", type: "neologism", slogan: "Энергия добрых дел", expectation: "Свет и вовлечённость" }
+            { name: "Солара", type: "neologism", slogan: "Энергия добрых дел", expectation: "Свет и вовлечённость" },
+            { name: "Ладора", type: "neologism", slogan: "Пространство участия и заботы", expectation: "Дружелюбие и мир" },
+            { name: "Верида", type: "neologism", slogan: "Открытое сердце проекта", expectation: "Честность и доверие" }
+          ];
+        }
+        if (/(юрид|право|адвокат|суд|закон)/.test(t)) {
+          return [
+            { name: "Щит", type: "metaphor", slogan: "Надёжная защита ваших интересов", expectation: "Безопасность и опора" },
+            { name: "Кодекс", type: "metaphor", slogan: "Точность каждого правового шага", expectation: "Порядок и авторитет" },
+            { name: "Рубеж", type: "metaphor", slogan: "Уверенная позиция в любом споре", expectation: "Твёрдость и защита" },
+            { name: "Опора", type: "metaphor", slogan: "Правовая ясность в сложных делах", expectation: "Стабильность и доверие" },
+            { name: "Юриста", type: "neologism", slogan: "Современная культура права", expectation: "Экспертиза и чёткость" },
+            { name: "Аксис", type: "neologism", slogan: "Ось взвешенных решений", expectation: "Безупречная логика" },
+            { name: "Легатум", type: "neologism", slogan: "Сила аргументов и закона", expectation: "Статус и надёжность" },
+            { name: "Верида", type: "neologism", slogan: "Честная правовая позиция", expectation: "Открытость и доверие" }
           ];
         }
         if (/(логист|транспорт|доставк|груз|перевоз|тракт|39)/.test(t)) {
@@ -1473,113 +1548,134 @@ html_code = r'''<!DOCTYPE html>
           ];
         }
         return [
-          { name: "Точка", type: "metaphor", slogan: "Чёткое решение для бизнеса", expectation: "Ясность и скорость" },
-          { name: "Квант", type: "metaphor", slogan: "Энергия современного масштаба", expectation: "Цифровая точность" },
-          { name: "Вектор", type: "metaphor", slogan: "Точное направление роста", expectation: "Уверенное движение" },
-          { name: "Сплав", type: "metaphor", slogan: "Прочный синтез технологий", expectation: "Надёжность системы" },
+          { name: "Точка", type: "metaphor", slogan: `Чёткое решение для ${topicShort}`, expectation: "Ясность и скорость" },
+          { name: "Опора", type: "metaphor", slogan: `Надёжная основа для ${topicShort}`, expectation: "Уверенность и доверие" },
+          { name: "Вектор", type: "metaphor", slogan: "Точное направление развития", expectation: "Уверенное движение" },
+          { name: "Маяк", type: "metaphor", slogan: "Верный ориентир в своей сфере", expectation: "Открытость и ясность" },
           { name: "Аксис", type: "neologism", slogan: "Ось устойчивых решений", expectation: "Безупречный порядок" },
-          { name: "Вектум", type: "neologism", slogan: "Уверенное движение вперёд", expectation: "Надёжный результат" },
           { name: "Верида", type: "neologism", slogan: "Стандарты проверенного качества", expectation: "Высокое доверие" },
-          { name: "Новара", type: "neologism", slogan: "Свежий взгляд на задачи", expectation: "Современный подход" }
+          { name: "Новара", type: "neologism", slogan: "Свежий взгляд на задачи", expectation: "Современный подход" },
+          { name: "Вектум", type: "neologism", slogan: "Уверенное движение вперёд", expectation: "Надёжный результат" }
         ];
+      }
+
+      async callProxyApiWithFallback(promptSystem, userPrompt) {
+        const apiKey = getApiKey();
+        for (const modelName of AI_MODEL_CHAIN) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 14000);
+          try {
+            const res = await fetch(PROXYAPI_ENDPOINT, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${apiKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                model: modelName,
+                temperature: 0.55,
+                response_format: { type: "json_object" },
+                messages: [
+                  { role: "system", content: promptSystem },
+                  { role: "user", content: userPrompt }
+                ]
+              }),
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+
+            if (!res.ok) continue;
+            const data = await res.json();
+            const rawContent = data?.choices?.[0]?.message?.content || '';
+            const cleanedJson = rawContent.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            const parsed = JSON.parse(cleanedJson);
+            const rawItems = Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.names) ? parsed.names : []);
+            const validAiItems = rawItems.filter(it => this.isValidCandidate(it));
+            if (validAiItems.length >= 4) {
+              return { items: validAiItems, model: modelName };
+            }
+          } catch (err) {
+            clearTimeout(timer);
+          }
+        }
+        return null;
       }
 
       async handleGen() {
         const kw = document.getElementById('cr-keyword').value.trim();
-        if (!kw) return this.showToast('Введите суть или ассоциации');
+        const indInput = document.getElementById('cr-industry').value.trim();
+        if (!kw && !indInput) return this.showToast('Введите суть или сферу проекта');
 
         const btn = document.getElementById('cr-submit-btn');
         btn.disabled = true;
-        btn.querySelector('span').textContent = 'Gemini 3.8 Flash думает...';
+        btn.querySelector('span').textContent = 'Синтезируем 8 имен...';
         const cont = document.getElementById('cr-result-container');
         cont.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${[1,2,3,4,5,6,7,8].map(()=>`<div class="h-52 bg-slate-100 rounded-2xl shimmer-wave"></div>`).join('')}</div>`;
 
-        const ind = document.getElementById('cr-industry').value.trim() || 'Бизнес';
-        const pos = document.getElementById('cr-positioning').value.trim() || 'Надёжный и современный';
+        const ind = indInput || 'Проект';
+        const coreEssence = kw || indInput;
+        const pos = document.getElementById('cr-positioning').value.trim() || 'Надёжный, понятный и современный';
         const mktu = document.getElementById('cr-mktu').value;
         const mktuLabel = mktu === 'auto' ? 'Определить по отрасли' : `Класс ${mktu} МКТУ`;
 
-        const promptSystem = `Ты — эксперт по русскому неймингу, фоносемантике А. П. Журавлёва и охраноспособности товарных знаков по ст. 1483 ГК РФ.
-Твоя задача — строго по запросу пользователя подобрать ровно 8 сильных русских названий:
-- 4 образные русские метафоры (реальные общеупотребительные русские существительные в переносном значении, например: «Точка», «Берег», «Причал», «Исток», «Тракт», «Маяк», «Опора», «Сплав»);
-- 4 благозвучных авторских неологизма (выдуманные, но легко читаемые и естественно звучащие по-русски слова, например: «Верида», «Аксис», «Нордис», «Мирана»).
+        const promptSystem = `Ты — ведущий эксперт по русскому неймингу, фоносемантике А. П. Журавлёва и охраноспособности товарных знаков по ст. 1483 ГК РФ.
+Твоя главная задача — строго по запросу пользователя подобрать ровно 8 сильных русских названий, идеально попадающих в тематику, аудиторию и задачу проекта:
+- Ровно 4 образные русские метафоры (type: "metaphor" — реальные общеупотребительные русские существительные в переносном значении, создающие яркий образ для данной сферы, например: «Точка», «Причал», «Исток», «Тракт», «Маяк», «Опора», «Жернов», «Ладонь»);
+- Ровно 4 благозвучных авторских неологизма (type: "neologism" — выдуманные, но легко читаемые и естественно звучащие по-русски слова без описательных корней, например: «Верида», «Аксис», «Нордис», «Мирана»).
 
 ЖЁСТКИЕ ПРАВИЛА ДЛЯ ВСЕХ 8 СЛОВ:
-1. Длина строго от 4 до 7 букв, одно слово на кириллице без дефисов и пробелов (по закону памяти Дж. Миллера 7±2).
+1. Длина строго от 4 до 7 букв, одно слово на кириллице без дефисов и пробелов (закон объёма памяти Дж. Миллера 7±2).
 2. Никакой белиберды и случайного набора букв: запрещены стыки из 3 и более согласных подряд (например, «стрк», «вздн»), слово должно легко произноситься вслух с первого раза.
-3. Запрещены прямые описательные слова и канцелярские штампы («сервис», «групп», «плюс», «центр», «лаб», «софт», «строй», «мед», «снаб»), которые получают отказ по ст. 1483 ГК РФ.
-4. Учитывай фоносемантику Журавлёва: для бизнеса, финансов, логистики и строительства подбирай слова с твёрдыми согласными ([т], [р], [к], [п], [г] — сила, надёжность); для социальных, медицинских и тёплых проектов — с мягкими и сонорными ([л], [м], [н’], [ч’], [в] — забота, безопасность).
-5. Проверяй соответствие образа выбранному классу МКТУ (чтобы слово не уводило в чужую отрасль, как «Берег» для банка).
+3. Запрещены прямые описательные слова, англицизмы и канцелярские штампы («сервис», «групп», «плюс», «центр», «лаб», «софт», «строй», «мед», «снаб», «фонд»), которые получают отказ по ст. 1483 ГК РФ.
+4. Учитывай фоносемантику Журавлёва: для бизнеса, финансов, логистики и строительства подбирай слова с твёрдыми согласными ([т], [р], [к], [п], [г] — сила, надёжность); для социальных, детских, медицинских и тёплых проектов — с мягкими и сонорными ([л], [м], [н’], [ч’], [в] — забота, доверие).
+5. Слоган (3–5 слов) и фонетическое пояснение (phoneticNote, 1 короткое предложение) должны быть уникальными для каждого слова и напрямую относиться к сфере пользователя.
 
 Верни ответ СТРОГО в формате валидного JSON:
 {
   "items": [
-    { "name": "Слово", "type": "metaphor", "slogan": "Короткий слоган (3-5 слов)", "expectation": "Первое впечатление аудитории (2-3 слова)" }
+    {
+      "name": "Слово",
+      "type": "metaphor",
+      "slogan": "Тематический слоган из 3-5 слов",
+      "expectation": "Первое впечатление (2-3 слова)",
+      "phoneticNote": "Краткое пояснение звучания слова по Журавлёву для этой сферы"
+    }
   ]
 }`;
 
         const userPrompt = `Бриф проекта:
-- Отрасль / сфера: "${ind}"
+- Чем занимается проект / отрасль: "${ind}"
 - Категория Роспатента (МКТУ): "${mktuLabel}"
-- Главная суть и польза: "${kw}"
+- Главная суть и польза: "${coreEssence}"
 - Желаемое впечатление: "${pos}"
-Подбери ровно 8 сильных названий (4 метафоры с type="metaphor" и 4 неологизма с type="neologism").`;
+Подбери 8 точных, тематически попадающих названий: 4 метафоры (type="metaphor") и 4 неологизма (type="neologism").`;
 
-        let sourceLabel = 'ИИ: Gemini 3.8 Flash';
+        let sourceLabel = 'AI-синтез: Gemini Flash';
         let finalItems = [];
 
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 14000);
+          const aiResult = await this.callProxyApiWithFallback(promptSystem, userPrompt);
+          const fallbackPool = this.getFallbackItems(coreEssence, ind, pos, mktu);
 
-          const res = await fetch(PROXYAPI_ENDPOINT, {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${getApiKey()}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              model: AI_MODEL,
-              temperature: 0.5,
-              response_format: { type: "json_object" },
-              messages: [
-                { role: "system", content: promptSystem },
-                { role: "user", content: userPrompt }
-              ]
-            }),
-            signal: controller.signal
-          });
-          clearTimeout(timer);
+          if (aiResult && aiResult.items.length > 0) {
+            sourceLabel = `AI-синтез: ${aiResult.model.replace('google/', '')}`;
+            const usedClean = new Set(aiResult.items.map(it => letters(it.name)));
+            finalItems = [...aiResult.items];
 
-          if (!res.ok) throw new Error(`API HTTP ${res.status}`);
-          const data = await res.json();
-          const rawContent = data?.choices?.[0]?.message?.content || '';
-          const cleanedJson = rawContent.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-          const parsed = JSON.parse(cleanedJson);
-          let rawItems = Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.names) ? parsed.names : []);
-
-          // Отфильтровываем любую возможную белиберду
-          const validAiItems = rawItems.filter(it => this.isValidCandidate(it));
-
-          // Если ИИ вернул меньше 8 валидных слов, аккуратно дополняем проверенными вариантами из базы без дублей
-          const fallbackPool = this.getFallbackItems(kw, ind, pos, mktu);
-          const usedClean = new Set(validAiItems.map(it => letters(it.name)));
-          finalItems = [...validAiItems];
-
-          for (const fb of fallbackPool) {
-            if (finalItems.length >= 8) break;
-            if (!usedClean.has(letters(fb.name))) {
-              finalItems.push(fb);
-              usedClean.add(letters(fb.name));
+            for (const fb of fallbackPool) {
+              if (finalItems.length >= 8) break;
+              if (!usedClean.has(letters(fb.name))) {
+                finalItems.push(fb);
+                usedClean.add(letters(fb.name));
+              }
             }
-          }
-
-          if (!validAiItems.length) {
-            sourceLabel = 'Локальный резерв';
+          } else {
+            sourceLabel = 'Тематический алгоритм «КЛЮЧ»';
+            finalItems = fallbackPool;
           }
         } catch (e) {
-          sourceLabel = 'Локальный резерв (проверьте API-ключ)';
-          finalItems = this.getFallbackItems(kw, ind, pos, mktu);
+          sourceLabel = 'Тематический алгоритм «КЛЮЧ»';
+          finalItems = this.getFallbackItems(coreEssence, ind, pos, mktu);
         } finally {
           btn.disabled = false;
           btn.querySelector('span').textContent = 'Сгенерировать 8 названий';
@@ -1588,23 +1684,27 @@ html_code = r'''<!DOCTYPE html>
         this.renderResults(finalItems.slice(0, 8), ind, mktu, sourceLabel);
       }
 
-      renderResults(items, ind, mktu, sourceLabel = 'ИИ: Gemini 3.8 Flash') {
+      renderResults(items, ind, mktu, sourceLabel) {
         const cont = document.getElementById('cr-result-container');
         const candidates = items.map(it => NamingScorer.score(it.name || it, { ...it, industry: ind, manualMktu: mktu }));
-        candidates.sort((a, b) => b.totalIndex - a.totalIndex);
-        this.currentCandidates = candidates;
 
-        const isAi = sourceLabel.startsWith('ИИ:');
+        // Сортируем: сначала 4 метафоры (по убыванию балла), затем 4 неологизма (по убыванию балла)
+        const metaphors = candidates.filter(c => c.type === 'metaphor').sort((a, b) => b.totalIndex - a.totalIndex);
+        const neologisms = candidates.filter(c => c.type !== 'metaphor').sort((a, b) => b.totalIndex - a.totalIndex);
+        const ordered = [...metaphors, ...neologisms];
+        this.currentCandidates = ordered;
+
+        const isAi = sourceLabel.startsWith('AI-синтез');
         const badgeStyle = isAi
           ? 'text-emerald-800 bg-emerald-50 border-emerald-200'
           : 'text-amber-800 bg-amber-100 border-amber-200';
 
         cont.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-800">8 вариантов названий</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-800">8 вариантов: Метафоры и Неологизмы</span>
             <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeStyle}">${escapeHtml(sourceLabel)}</span>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${candidates.map((c, i) => this.renderCard(c, i, 'gen')).join('')}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${ordered.map((c, i) => this.renderCard(c, i, 'gen')).join('')}</div>
         `;
         this.bindCardEvents();
         if (typeof confetti === 'function') confetti();
@@ -1638,7 +1738,7 @@ html_code = r'''<!DOCTYPE html>
                 </span>
               </div>
 
-              ${c.slogan ? `<div class="my-1.5 text-xs font-bold text-amber-800 line-clamp-1">«${escapeHtml(c.slogan)}»</div>` : ''}
+              ${c.slogan ? `<div class="my-1.5 text-xs font-bold text-amber-800">«${escapeHtml(c.slogan)}»</div>` : ''}
 
               <div class="my-2 p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs">
                 <div class="font-bold text-slate-800 text-[11px] mb-0.5">${c.humanSound.summary}</div>
@@ -1793,7 +1893,7 @@ html_code = r'''<!DOCTYPE html>
                   ${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.clean.length} букв</td>`).join('')}
                 </tr>
                 <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">Статус по ст. 1483 ГК РФ</td>
+                  <td class="py-2.5 text-slate-500 font-medium">Стратегия и ст. 1483 ГК РФ</td>
                   ${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.patentPurity.label}</td>`).join('')}
                 </tr>
                 <tr>
@@ -1876,9 +1976,9 @@ html_code = r'''<!DOCTYPE html>
 
       exportCSV() {
         if (!this.favorites.length) return this.showToast('Шорт-лист пуст');
-        let csv = '\uFEFFИмя;Балл;Слоган;Ожидание;Регистрация;Класс МКТУ;Сайт\n';
+        let csv = '\uFEFFИмя;Балл;Модель;Слоган;Ожидание;Регистрация;Класс МКТУ;Сайт\n';
         this.favorites.forEach(it => {
-          csv += `"${it.name}";"${it.totalIndex}";"${it.slogan}";"${it.expectation}";"${it.patentPurity.label}";"${it.mktuInfo.code}";"${it.translitStr.toLowerCase()}.ru"\n`;
+          csv += `"${it.name}";"${it.totalIndex}";"${it.patentPurity.strategyLabel}";"${it.slogan}";"${it.expectation}";"${it.patentPurity.label}";"${it.mktuInfo.code}";"${it.translitStr.toLowerCase()}.ru"\n`;
         });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
@@ -1984,7 +2084,14 @@ html_code = r'''<!DOCTYPE html>
 </html>
 '''
 
-with open("index_kluch_fixed.html", "w", encoding="utf-8") as f:
-    f.write(html_code.strip() + "\n")
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content.strip() + "\n")
 
-print("Saved index_kluch_fixed.html, length:", len(html_code))
+# Быстрая проверка целостности файла
+with open("index.html", "r", encoding="utf-8") as f:
+    text = f.read()
+
+assert "</html>" in text
+assert text.count("<script>") == text.count("</script>")
+assert "google/gemini-2.5-flash" in text
+print("OK! index.html generated, size:", len(text), "bytes")
