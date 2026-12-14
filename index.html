@@ -4,15 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>КЛЮЧ — Бюро прикладной ономастики</title>
-  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060E11'/%3E%3Ccircle cx='11' cy='16' r='5' stroke='%23FBBF24' stroke-width='3' fill='none'/%3E%3Cpath d='M16 16h10M22 16v4M25 16v3' stroke='%23FBBF24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Стили Tailwind CSS и Конфетти -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
   <style>
     :root {
       --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,7 +21,6 @@
       --c-text-dark: #071518;
       --c-text-light: #F1F6F4;
     }
-
     html, body {
       font-family: var(--font-main);
       background-color: var(--c-bg-dusk);
@@ -34,14 +30,12 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
     .font-mono-tag { font-family: var(--font-code); letter-spacing: -0.02em; }
-
     .master-dark-canvas {
       position: relative;
       width: 100%;
       min-height: 100vh;
-      background: 
+      background:
         radial-gradient(1100px 650px at 50% -60px, rgba(0, 175, 185, 0.22) 0%, rgba(6, 14, 17, 0) 70%),
         radial-gradient(900px 700px at 96% 18%, rgba(245, 158, 11, 0.12) 0%, rgba(6, 14, 17, 0) 65%),
         radial-gradient(850px 700px at 4% 42%, rgba(0, 82, 77, 0.3) 0%, rgba(6, 14, 17, 0) 65%),
@@ -49,7 +43,6 @@
         var(--c-bg-dusk);
       background-attachment: fixed;
     }
-
     .block-porcelain-light {
       background: #FFFFFF;
       border: 1px solid var(--c-card-border);
@@ -63,7 +56,6 @@
       box-shadow: 0 30px 70px -15px rgba(245, 158, 11, 0.18);
       transform: translateY(-2px);
     }
-
     .hero-stage-podium {
       background: radial-gradient(circle at 50% 25%, #10262C 0%, #08171B 65%, #050E10 100%);
       border: 1px solid rgba(251, 191, 36, 0.3);
@@ -72,7 +64,6 @@
       position: relative;
       overflow: hidden;
     }
-
     .btn-gold-action {
       background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
       color: #060E11;
@@ -86,7 +77,6 @@
       transform: translateY(-2px);
       box-shadow: 0 15px 35px -2px rgba(245, 158, 11, 0.65);
     }
-
     .pill-filter-tab {
       background: #EDF4F1;
       border: 1px solid #D6E4DF;
@@ -103,8 +93,6 @@
       color: #FFFFFF;
       box-shadow: 0 4px 12px -2px rgba(7, 21, 24, 0.25);
     }
-
-    /* Акробатика ключа без схлопывания в 0 */
     .key-stage-rig { perspective: 1200px; transform-style: preserve-3d; }
     @keyframes smoothAcrobaticKeyFix {
       0% { transform: translateY(0px) rotateZ(0deg) rotateY(0deg) scale(1); }
@@ -118,15 +106,12 @@
       transform-origin: center center;
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.75));
     }
-
     @keyframes keyShadowSync4s {
       0%, 100% { transform: scale(1); opacity: 0.6; filter: blur(8px); }
       25% { transform: scale(0.65); opacity: 0.25; filter: blur(16px); }
       75% { transform: scale(1.2); opacity: 0.8; filter: blur(6px); }
     }
     .key-sync-shadow { animation: keyShadowSync4s 5.0s ease-in-out infinite; }
-
-    /* Стили рабочего терминала */
     #nemi-app {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #071518;
@@ -139,31 +124,37 @@
     .terminal-workbench { background-color: #FFFFFF; border-radius: 26px; border: 1px solid #DDE8E4; }
     .app-input { background: #F8FAF9; border: 1.5px solid #D6E4DF; color: #071518; border-radius: 14px; transition: all 0.2s ease; outline: none; }
     .app-input:focus { background: #FFFFFF; border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18); }
-    .nav-pill { color: #A3BFB8; border-radius: 12px; font-weight: 700; font-size: 13px; transition: all 0.2s ease; }
+    .nav-pill { color: #A3BFB8; border-radius: 12px; font-weight: 700; font-size: 13px; transition: all 0.2s ease; cursor: pointer; }
     .nav-pill:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
     .nav-pill.active { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); color: #060E11; box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.4); }
     .app-card { background: #FFFFFF; border: 1.5px solid #E2EBE8; border-radius: 20px; box-shadow: 0 4px 12px -2px rgba(7, 21, 24, 0.04); transition: all 0.22s ease; }
     .app-card:hover { border-color: #FBBF24; box-shadow: 0 14px 28px -6px rgba(245, 158, 11, 0.15); transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); color: #060E11; font-weight: 800; box-shadow: 0 6px 20px -3px rgba(245, 158, 11, 0.45); transition: all 0.2s ease; }
-    .btn-primary:hover { background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 100%); transform: translateY(-1.5px); box-shadow: 0 10px 25px -2px rgba(245, 158, 11, 0.6); }
-
+    .btn-primary {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto !important;
+      user-select: none;
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      color: #060E11;
+      font-weight: 800;
+      box-shadow: 0 6px 20px -3px rgba(245, 158, 11, 0.45);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #FDE68A 0%, #FBBF24 100%); transform: translateY(-1.5px); box-shadow: 0 10px 25px -2px rgba(245, 158, 11, 0.6); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
     .shimmer-wave {
       background: linear-gradient(90deg, #F1F6F4 0%, #FEF3C7 50%, #F1F6F4 100%);
       background-size: 200% 100%;
       animation: waveMove 1.4s infinite ease-in-out;
     }
     @keyframes waveMove { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
     .breakdown-box { display: none; animation: slideDown 0.2s ease forwards; }
     .breakdown-box.show { display: block; }
     @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .mockup-env-tab { padding: 7px 16px; font-size: 11px; font-weight: 700; border-radius: 10px; color: #4A6365; background: #EEF4F1; transition: all 0.15s ease; }
+    .mockup-env-tab { padding: 7px 12px; font-size: 11px; font-weight: 700; border-radius: 10px; color: #4A6365; background: #EEF4F1; transition: all 0.15s ease; }
     .mockup-env-tab.active { background: #071518; color: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); }
-
-    #toast { transform: translateY(80px); opacity: 0; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    #toast { transform: translateY(80px); opacity: 0; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
     #toast.show { transform: translateY(0); opacity: 1; }
-
     @media print {
       body * { visibility: hidden; }
       #passport-print-zone, #passport-print-zone * { visibility: visible; }
@@ -180,10 +171,8 @@
   <!-- ШАПКА -->
   <header class="sticky top-4 z-50 max-w-7xl mx-auto px-4 sm:px-8 mb-8">
     <div class="bg-white/95 backdrop-blur-md px-5 sm:px-7 h-20 flex items-center justify-between rounded-full border border-amber-300/40 shadow-xl">
-      
-      <!-- ЛОГОТИП: ПТИЦА НА КЛЮЧЕ -->
       <a href="#" class="flex items-center gap-3.5 group">
-        <div id="brand-logo-slot" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#060E11] via-[#00524D] to-[#F59E0B] flex items-center justify-center text-white shadow-md border border-amber-300/40 group-hover:scale-105 transition">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#060E11] via-[#00524D] to-[#F59E0B] flex items-center justify-center text-white shadow-md border border-amber-300/40 group-hover:scale-105 transition">
           <svg class="w-6 h-6 text-[#FBBF24]" viewBox="0 0 32 32" fill="none">
             <path d="M7 16 C11 14 17 9 21 5 C21 9 19 14 15 18 L12 24 L14 17 L9 19 Z" fill="currentColor"/>
             <circle cx="23" cy="7" r="2.2" stroke="#FFFFFF" stroke-width="1.3"/>
@@ -194,25 +183,18 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="text-xl font-black tracking-tight text-[#071518] uppercase">КЛЮЧ</span>
-            <span class="font-mono-tag text-[10px] font-bold text-[#060E11] bg-[#FBBF24] px-2.5 py-0.5 rounded-full">PRO 3.8</span>
+            <span class="font-mono-tag text-[10px] font-bold text-[#060E11] bg-[#FBBF24] px-2.5 py-0.5 rounded-full">PRO 4.1</span>
           </div>
           <span class="text-[9px] font-bold text-slate-400 block tracking-widest uppercase">БЮРО ПРИКЛАДНОЙ ОНОМАСТИКИ</span>
         </div>
       </a>
-
-      <!-- НАВИГАЦИЯ -->
       <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-wider text-slate-600">
         <a href="#about" class="hover:text-[#F59E0B] transition">01 / Три фильтра</a>
         <a href="#laboratory" class="hover:text-[#F59E0B] transition">02 / Рентген и примерка</a>
         <a href="#comparison" class="hover:text-[#F59E0B] transition">03 / Сравнение с ботами</a>
         <a href="#stresstest" class="hover:text-[#F59E0B] transition">04 / 3 Теста</a>
       </nav>
-
-      <!-- ПРАВАЯ КНОПКА -->
-      <a href="#terminal" class="btn-gold-action px-6 py-2.5 text-xs uppercase tracking-wider">
-        К терминалу
-      </a>
-
+      <a href="#terminal" class="btn-gold-action px-6 py-2.5 text-xs uppercase tracking-wider">К терминалу</a>
     </div>
   </header>
 
@@ -221,33 +203,24 @@
     <div class="text-center max-w-4xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0E1E23] border border-amber-400/30 text-[#FDE68A] text-xs font-bold mb-6 shadow-md">
         <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] animate-pulse"></span>
-        <span>Фоносемантика речи · Нормы ст. 1483 ГК РФ · Закон памяти Миллера (7±2)</span>
+        <span>Фоносемантика речи · ФЗ № 53-ФЗ и ст. 1483 ГК РФ · Закон памяти Миллера (7±2)</span>
       </div>
-
       <h1 class="text-4xl sm:text-6xl lg:text-[76px] font-black text-white leading-[1.04] tracking-tight mb-5">
         Имя бренда, в которое заложен <br>
         <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FDE68A] via-[#FBBF24] to-[#F59E0B]">код восприятия.</span>
       </h1>
-
       <p class="text-base sm:text-lg text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed mb-8">
-        Слово — первый физический контакт с аудиторией. За доли секунды подсознание считывает статус, надежность и масштаб бизнеса. Мы создаем цельные имена, готовые к защите в Роспатенте.
+        Слово — первый физический контакт с аудиторией. За доли секунды подсознание считывает статус, надежность и масштаб бизнеса. Мы создаем цельные имена на русском языке, готовые к защите в Роспатенте.
       </p>
-
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-        <a href="#terminal" class="w-full sm:w-auto btn-gold-action px-9 py-4 text-xs uppercase tracking-wider text-center">
-          Синтезировать имена
-        </a>
-        <a href="#about" class="w-full sm:w-auto px-7 py-4 rounded-full bg-[#0E1E23] hover:bg-[#142C33] text-white font-bold text-xs uppercase tracking-wider transition border border-white/20 text-center">
-          Как устроен звук
-        </a>
+        <a href="#terminal" class="w-full sm:w-auto btn-gold-action px-9 py-4 text-xs uppercase tracking-wider text-center">Синтезировать имена</a>
+        <a href="#about" class="w-full sm:w-auto px-7 py-4 rounded-full bg-[#0E1E23] hover:bg-[#142C33] text-white font-bold text-xs uppercase tracking-wider transition border border-white/20 text-center">Как устроен звук</a>
       </div>
     </div>
 
-    <!-- ВИТРИНА HERO С 3D КЛЮЧОМ И ОРБИТАМИ -->
     <div class="max-w-4xl mx-auto hero-stage-podium p-8 sm:p-14 relative overflow-hidden flex flex-col items-center justify-center min-h-[380px] key-stage-rig">
       <div class="absolute w-[460px] h-[460px] rounded-full border border-amber-300/20"></div>
       <div class="absolute w-[260px] h-[260px] rounded-full bg-gradient-to-tr from-[#00524D]/60 via-[#F59E0B]/25 to-transparent blur-3xl"></div>
-
       <div class="relative z-20 flex flex-col items-center justify-center pt-2">
         <div class="key-3d-actor cursor-pointer">
           <svg class="w-44 h-44" viewBox="0 0 200 160" fill="none">
@@ -273,17 +246,13 @@
             <circle cx="165" cy="80" r="3.5" fill="#FBBF24"/>
           </svg>
         </div>
-
         <div class="w-40 h-5 rounded-full bg-black/70 key-sync-shadow mt-1"></div>
       </div>
-
       <div class="relative z-20 mt-8 flex items-center justify-center gap-3">
         <div class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#FBBF24]/70"></div>
         <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/30 backdrop-blur-md">
           <span class="w-2 h-2 rounded-full bg-[#FBBF24] animate-ping"></span>
-          <span class="text-xs font-mono-tag font-semibold text-[#FDE68A] tracking-widest uppercase">
-            Фоносемантический расчет и регистрация знака
-          </span>
+          <span class="text-xs font-mono-tag font-semibold text-[#FDE68A] tracking-widest uppercase">Фоносемантический расчет и регистрация знака</span>
         </div>
         <div class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#FBBF24]/70"></div>
       </div>
@@ -299,7 +268,7 @@
       </div>
       <div class="lg:col-span-7">
         <p class="text-base text-slate-300 font-normal leading-relaxed">
-          Научно обоснованная система отбора коммерческих и общественных названий. Мы объединили звукосимволизм А. П. Журавлёва, когнитивный закон объема памяти Дж. Миллера и юридический фильтр ст. 1483 ГК РФ.
+          Научно обоснованная система отбора коммерческих и общественных названий. Мы объединили звукосимволизм А. П. Журавлёва, когнитивный закон объема памяти Дж. Миллера, нормы ФЗ № 53-ФЗ и юридический фильтр ст. 1483 ГК РФ.
         </p>
       </div>
     </div>
@@ -313,20 +282,20 @@
           </div>
           <h3 class="text-2xl font-black text-[#071518] mb-3">8 концепций под задачу вашего проекта</h3>
           <p class="text-base text-slate-600 font-normal leading-relaxed">
-            Сервис создает <b>4 предметные метафоры со сдвигом контекста</b> (как «Точка» для банка, «Самокат» для доставки или «Причал» для соцпроекта) и <b>4 благозвучных авторских неологизма</b>.
+            Сервис создает <b>4 предметные метафоры со сдвигом контекста</b> (существительные вроде «Точка» для банка, «Самокат» для доставки или «Причал» для соцпроекта) и <b>4 благозвучных авторских неологизма</b>.
           </p>
         </div>
         <div class="pt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700">
-          <span>С готовыми слоганами и свободным .RU доменом</span>
+          <span>С озвучкой, слоганами и проверкой домена .RU</span>
         </div>
       </div>
 
       <div class="lg:col-span-3 block-porcelain-light p-8 flex flex-col justify-between min-h-[290px]">
         <div>
-          <span class="text-[10px] font-bold text-[#060E11] bg-[#FBBF24] px-2.5 py-0.5 rounded-full uppercase font-black">ст. 1483 ГК РФ</span>
-          <h3 class="text-xl font-black text-[#071518] mt-4 mb-2">Защита от отказов</h3>
+          <span class="text-[10px] font-bold text-[#060E11] bg-[#FBBF24] px-2.5 py-0.5 rounded-full uppercase font-black">ст. 1483 ГК · 53-ФЗ</span>
+          <h3 class="text-xl font-black text-[#071518] mt-4 mb-2">Защита языка и права</h3>
           <p class="text-sm text-slate-600 font-normal leading-relaxed">
-            Отсекаем общеупотребимый отраслевой канцелярит. Название готово к проверке на тождество в Роспатенте.
+            Отсекаем канцелярит и англицизмы по ФЗ № 53-ФЗ. Имя на кириллице готово к регистрации в Роспатенте.
           </p>
         </div>
         <div class="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
@@ -338,7 +307,7 @@
       <div class="lg:col-span-3 block-porcelain-light p-8 flex flex-col justify-between min-h-[290px]">
         <div>
           <span class="text-[10px] font-bold text-[#060E11] bg-[#FDE68A] px-2.5 py-0.5 rounded-full uppercase font-black">Закон Миллера</span>
-          <h3 class="text-xl font-black text-[#071518] mt-4 mb-2">5–7 букв для памяти</h3>
+          <h3 class="text-xl font-black text-[#071518] mt-4 mb-2">3–7 букв для памяти</h3>
           <p class="text-sm text-slate-600 font-normal leading-relaxed">
             Кратковременная память удерживает короткие формы. Слово считывается сознанием за доли секунды.
           </p>
@@ -373,10 +342,18 @@
               <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Фонетическая форма</span>
               <span id="card-mktu" class="text-xs font-bold text-[#FDE68A] bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/30">Класс 37 / 42 МКТУ</span>
             </div>
-            <div id="card-name" class="text-4xl sm:text-5xl font-black text-white tracking-tight mb-2">АТЛАНТ</div>
+            <div class="flex items-center gap-3 mb-2">
+              <div id="card-name" class="text-4xl sm:text-5xl font-black text-white tracking-tight">АТЛАНТ</div>
+              <button onclick="window.speakRussianWord(document.getElementById('card-name').textContent)" title="Послушать произношение" class="w-10 h-10 rounded-full bg-white/10 hover:bg-amber-400 hover:text-black text-[#FDE68A] border border-amber-400/30 flex items-center justify-center transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+            </div>
             <p id="card-tone" class="text-sm text-slate-300 font-medium leading-relaxed">Опора, устойчивость, фундаментальный масштаб</p>
           </div>
-
           <div class="pt-6 border-t border-white/10 flex items-end justify-between relative z-10 mt-6">
             <div>
               <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">Индекс силы знака</span>
@@ -403,13 +380,11 @@
                 <button onclick="setMockupTab('search')" id="tab-mock-search" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 border border-slate-200 text-slate-600 cursor-pointer">Поиск Яндекса</button>
               </div>
             </div>
-
             <div id="view-mock-sign" class="p-8 rounded-2xl bg-gradient-to-b from-white via-slate-50 to-slate-100 border border-slate-200 text-center relative overflow-hidden shadow-inner">
               <div class="font-mono-tag text-[10px] text-slate-400 uppercase tracking-widest mb-2 font-bold">Архитектурный фасад компании</div>
               <div id="mock-sign-word" class="text-3xl sm:text-4xl font-black tracking-widest uppercase text-[#071518]">АТЛАНТ</div>
               <div class="font-mono-tag text-[10px] text-amber-700 uppercase tracking-widest mt-2 font-bold">ОФИЦИАЛЬНОЕ ПРЕДСТАВИТЕЛЬСТВО</div>
             </div>
-
             <div id="view-mock-tg" class="hidden p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <div class="flex items-center gap-3">
                 <div id="mock-tg-avatar" class="w-11 h-11 rounded-full text-white font-black flex items-center justify-center text-sm shadow-sm" style="background-color: #E11D48;">А</div>
@@ -421,7 +396,6 @@
                 </div>
               </div>
             </div>
-
             <div id="view-mock-search" class="hidden p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <div class="text-xs text-emerald-700 font-mono-tag flex items-center gap-1">
                 <span id="mock-search-domain">atlant.ru</span>
@@ -542,16 +516,15 @@
         <span class="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">Проверка практикой</span>
         <h2 class="text-2xl sm:text-3xl font-black text-[#071518] mb-2">3 бытовых стресс-теста перед запуском бренда</h2>
         <p class="text-base text-slate-600 font-normal leading-relaxed">
-          Прежде чем подавать заявку в Роспатент и заказывать световую вывеску, проверьте имя тремя реальными ситуациями:
+          Прежде чем подавать заявку в Роспатент и заказывать световую вывеску, проверьте имя тремя реальными ситуациями (сервис автоматически рассчитывает их в <b>Паспорте бренда</b>):
         </p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-2">
         <div class="p-6 rounded-2xl bg-[#F8FAF9] border border-slate-200 space-y-2.5 shadow-xs">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D97706] to-[#FBBF24] text-[#060E11] font-black flex items-center justify-center text-xs shadow-md">01</div>
           <div class="font-black text-[#071518] text-base">Тест в шуме (Тест такси)</div>
           <p class="text-sm text-slate-600 leading-relaxed font-normal">
-            Назовите бренд водителю в городском шуме. Если собеседник переспрашивает: <i>«Как-как?»</i> — у слова смазанная фонетика.
+            Назовите бренд водителю в городском шуме или прослушайте озвучку в карточке. Если собеседник переспрашивает: <i>«Как-как?»</i> — у слова смазанная фонетика.
           </p>
         </div>
         <div class="p-6 rounded-2xl bg-[#F8FAF9] border border-slate-200 space-y-2.5 shadow-xs">
@@ -565,7 +538,7 @@
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D97706] to-[#FBBF24] text-[#060E11] font-black flex items-center justify-center text-xs shadow-md">03</div>
           <div class="font-black text-[#071518] text-base">Закон Миллера (Память)</div>
           <p class="text-sm text-slate-600 leading-relaxed font-normal">
-            Слово из 5–7 букв запоминается целиком, а длинные склейки стираются из памяти уже через 10 секунд.
+            Слово из 3–7 букв запоминается целиком, а длинные склейки стираются из памяти уже через 10 секунд.
           </p>
         </div>
       </div>
@@ -575,8 +548,6 @@
   <!-- СЕКЦИЯ 5: РАБОЧИЙ ТЕРМИНАЛ «КЛЮЧ PRO» -->
   <section id="terminal" class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
     <div id="nemi-app" class="p-2 sm:p-3">
-      
-      <!-- Панель консоли -->
       <div class="px-5 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 w-full lg:w-auto">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#060E11] via-[#00524D] to-[#F59E0B] flex items-center justify-center border border-amber-300/40 shadow-md">
@@ -590,44 +561,44 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-base font-black tracking-tight text-white uppercase">КЛЮЧ</span>
-              <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full uppercase">AI-Синтез</span>
+              <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full uppercase">Gemini 3.8 Flash</span>
             </div>
             <span class="text-[9px] font-bold text-[#8EB69B] block tracking-wider uppercase">ОНОМАСТИЧЕСКИЙ СИНТЕЗАТОР</span>
           </div>
         </div>
 
         <div class="flex items-center p-1 bg-[#061114] rounded-2xl border border-white/10 w-full lg:w-auto overflow-x-auto">
-          <button id="tab-create" class="nav-pill active px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">01 · Генератор (8 имен)</button>
-          <button id="tab-analyze" class="nav-pill px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">02 · Экспертиза слова</button>
-          <button id="tab-compare" class="nav-pill px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">03 · Сравнение</button>
-          <button id="tab-favorites" class="nav-pill px-4 py-2 flex-1 sm:flex-none flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <button id="tab-create" type="button" class="nav-pill active px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">01 · Генератор (8 имен)</button>
+          <button id="tab-analyze" type="button" class="nav-pill px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">02 · Экспертиза слова</button>
+          <button id="tab-compare" type="button" class="nav-pill px-4 py-2 flex-1 sm:flex-none whitespace-nowrap">03 · Сравнение</button>
+          <button id="tab-favorites" type="button" class="nav-pill px-4 py-2 flex-1 sm:flex-none flex items-center justify-center gap-1.5 whitespace-nowrap">
             <span>Шорт-лист</span>
             <span id="fav-counter" class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-400 text-black font-extrabold">0</span>
           </button>
         </div>
 
         <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
-          <button id="btn-api-settings" title="Настройка API-ключа" class="text-xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/15 border border-amber-400/30 px-3 py-2.5 rounded-xl transition cursor-pointer">
-            API
-          </button>
-          <button id="btn-export-csv" class="text-xs font-bold text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer flex-1 lg:flex-none justify-center">
+          <button id="btn-api-settings" type="button" title="Настройка и диагностика API-ключа" class="text-xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/15 border border-amber-400/30 px-3 py-2.5 rounded-xl transition cursor-pointer">API</button>
+          <button id="btn-export-csv" type="button" class="text-xs font-bold text-slate-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer flex-1 lg:flex-none justify-center">
             <span>Скачать отчет (CSV)</span>
           </button>
         </div>
       </div>
 
-      <!-- Скрытая панель настройки API-ключа -->
+      <!-- Панель API -->
       <div id="api-settings-panel" class="hidden mx-3 mb-3 p-4 rounded-2xl bg-[#061114] border border-amber-400/30 text-xs text-slate-300">
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div class="flex-1">
-            <div class="font-bold text-amber-300 mb-1">Ключ ProxyAPI (автоподбор: Gemini Flash / GPT-4o-mini)</div>
+            <div class="font-bold text-amber-300 mb-1">Ключ ProxyAPI (модель: google/gemini-3.8-flash)</div>
             <input id="api-key-input" type="password" class="w-full h-9 px-3 rounded-lg bg-white/10 border border-white/20 text-white font-mono text-xs outline-none focus:border-amber-400" placeholder="sk-...">
           </div>
-          <div class="flex items-center gap-2 sm:pt-4">
-            <button id="btn-save-api-key" class="px-4 h-9 rounded-lg btn-primary text-xs cursor-pointer">Сохранить в браузере</button>
-            <button id="btn-close-api-settings" class="px-3 h-9 rounded-lg bg-white/10 text-slate-300 hover:text-white text-xs cursor-pointer">Закрыть</button>
+          <div class="flex items-center gap-2 sm:pt-4 flex-wrap">
+            <button id="btn-save-api-key" type="button" class="px-4 h-9 rounded-lg btn-primary text-xs cursor-pointer">Сохранить</button>
+            <button id="btn-test-api-key" type="button" class="px-3.5 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/30 font-bold text-xs cursor-pointer">Проверить связь</button>
+            <button id="btn-close-api-settings" type="button" class="px-3 h-9 rounded-lg bg-white/10 text-slate-300 hover:text-white text-xs cursor-pointer">Закрыть</button>
           </div>
         </div>
+        <div id="api-status-line" class="mt-2 text-[11px] font-mono text-slate-400 hidden"></div>
       </div>
 
       <!-- Внутренняя дека -->
@@ -639,35 +610,35 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-5 border-b border-slate-200 gap-3">
               <div>
                 <h3 class="text-sm font-bold text-[#071518]">Параметры синтеза названия</h3>
-                <p class="text-xs text-[#4B6368] mt-0.5">8 концепций: 4 сильные русские метафоры + 4 звонких неологизма</p>
+                <p class="text-xs text-[#4B6368] mt-0.5">8 концепций без повторов: 4 существительных-метафоры + 4 звонких неологизма</p>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs text-slate-400 mr-1 font-medium">Пресеты:</span>
-                <button data-preset="b2b" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Строительство</button>
-                <button data-preset="tech" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">IT и финансы</button>
-                <button data-preset="dental" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Медицина</button>
-                <button data-preset="coffee" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Кофейня</button>
-                <button data-preset="social" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Соцпроект</button>
+                <button data-preset="b2b" type="button" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Строительство</button>
+                <button data-preset="tech" type="button" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">IT и финансы</button>
+                <button data-preset="dental" type="button" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Медицина</button>
+                <button data-preset="coffee" type="button" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Кофейня</button>
+                <button data-preset="social" type="button" class="preset-btn px-3 py-1 text-xs font-bold rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-slate-700 transition cursor-pointer">Соцпроект</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Главная суть или польза проекта <span class="text-amber-600">*</span></label>
-                <input id="cr-keyword" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: надежность, скорость, забота">
+                <input id="cr-keyword" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: чистота, свежесть, скорость">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Чем занимается проект / компания</label>
-                <input id="cr-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: приют для животных, пекарня, логистика">
+                <input id="cr-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: клининг, пекарня, приют для животных">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Категория в Роспатенте (МКТУ)</label>
                 <select id="cr-mktu" class="app-input w-full h-11 px-3 text-xs font-semibold text-slate-800 bg-white">
                   <option value="auto">Определить автоматически по сфере</option>
-                  <option value="37">Класс 37 · Строительство, техника, монтаж</option>
+                  <option value="37">Класс 37 · Строительство, клининг, ремонт, монтаж</option>
                   <option value="39">Класс 39 · Транспорт, логистика, склад</option>
                   <option value="42">Класс 42 · IT, софт, разработка, облачные сервисы</option>
-                  <option value="44">Класс 44 · Медицина, ветеринария и уход</option>
+                  <option value="44">Класс 44 · Медицина, красота, ветеринария и уход</option>
                   <option value="43">Класс 43 · Общепит, кофейни, пекарни, рестораны</option>
                   <option value="35">Класс 35 · Торговля, маркетплейсы, реклама</option>
                   <option value="41">Класс 41 / 45 · Образование, культура и соцпроекты</option>
@@ -683,10 +654,14 @@
               <button id="cr-formula-btn" type="button" class="w-full sm:w-auto px-4 h-11 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
                 <span>Подсказка: какие звуки подойдут этой сфере</span>
               </button>
-              
-              <button id="cr-submit-btn" type="button" class="w-full sm:w-auto px-8 h-11 rounded-xl btn-primary font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                <span id="cr-btn-text">Сгенерировать 8 названий</span>
-              </button>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button id="cr-reset-history-btn" type="button" title="Сбросить историю показанных слов" class="hidden px-3.5 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs transition cursor-pointer">
+                  Сброс повторов
+                </button>
+                <button id="cr-submit-btn" type="button" onclick="window.runKluchGen && window.runKluchGen()" class="flex-1 sm:flex-none px-8 h-11 rounded-xl btn-primary font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                  <span id="cr-btn-text">Сгенерировать 8 названий</span>
+                </button>
+              </div>
             </div>
 
             <div id="cr-formula-container" class="mt-4 hidden"></div>
@@ -700,7 +675,7 @@
           <div class="p-6 sm:p-7 rounded-2xl bg-[#F8FAF9] border border-[#DDE8E4] mb-8">
             <div class="pb-3 mb-4 border-b border-slate-200">
               <h3 class="text-sm font-bold text-[#071518]">Проверка любого существующего слова</h3>
-              <p class="text-xs text-[#4B6368] mt-0.5">Проверьте как сильную метафору («Точка», «Причал»), так и канцелярит («СтройКомплект-Ресурс»)</p>
+              <p class="text-xs text-[#4B6368] mt-0.5">Проверьте как сильную метафору («Точка», «Причал»), так и канцелярит или англицизм («СтройКомплект-Ресурс», «КофеLab»)</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
               <div class="md:col-span-2">
@@ -709,10 +684,10 @@
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Отрасль</label>
-                <input id="an-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: стройка, соцпомощь, банк">
+                <input id="an-industry" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: клининг, стройка, банк">
               </div>
             </div>
-            <button id="an-submit-btn" class="w-full h-11 bg-[#071518] hover:bg-[#0E2024] text-white font-extrabold text-xs rounded-xl transition cursor-pointer uppercase tracking-wider">
+            <button id="an-submit-btn" type="button" class="w-full h-11 bg-[#071518] hover:bg-[#0E2024] text-white font-extrabold text-xs rounded-xl transition cursor-pointer uppercase tracking-wider">
               Разобрать слово
             </button>
           </div>
@@ -724,7 +699,7 @@
           <div class="p-6 sm:p-7 rounded-2xl bg-[#F8FAF9] border border-[#DDE8E4] mb-8">
             <div class="pb-3 mb-4 border-b border-slate-200">
               <h3 class="text-sm font-bold text-[#071518]">Сравнение вариантов между собой</h3>
-              <p class="text-xs text-[#4B6368] mt-0.5">Наглядное сопоставление до 3 названий по длине (Миллер), звуку (Журавлёв) и ст. 1483 ГК РФ</p>
+              <p class="text-xs text-[#4B6368] mt-0.5">Наглядное сопоставление до 3 названий по длине (Миллер), звуку (Журавлёв), ФЗ № 53-ФЗ и ст. 1483 ГК РФ</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
               <div>
@@ -740,7 +715,7 @@
                 <input id="cm-name-c" type="text" class="app-input w-full h-11 px-3.5 text-xs font-medium" placeholder="Например: Опора">
               </div>
             </div>
-            <button id="cm-submit-btn" class="w-full h-11 bg-[#071518] hover:bg-[#0E2024] text-white font-extrabold text-xs rounded-xl transition cursor-pointer uppercase tracking-wider">
+            <button id="cm-submit-btn" type="button" class="w-full h-11 bg-[#071518] hover:bg-[#0E2024] text-white font-extrabold text-xs rounded-xl transition cursor-pointer uppercase tracking-wider">
               Сравнить варианты
             </button>
           </div>
@@ -754,7 +729,7 @@
               <h3 class="text-sm font-bold text-[#071518]">Сохраненные названия (Шорт-лист)</h3>
               <p class="text-xs text-[#4B6368]">Ваша подборка лучших вариантов для финального выбора</p>
             </div>
-            <button id="btn-clear-favorites" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition cursor-pointer">
+            <button id="btn-clear-favorites" type="button" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition cursor-pointer">
               Очистить список
             </button>
           </div>
@@ -775,7 +750,7 @@
             <path d="M12 12h9"></path>
           </svg>
         </div>
-        <span class="font-black text-white">БЮРО «КЛЮЧ» PRO 3.8</span>
+        <span class="font-black text-white">БЮРО «КЛЮЧ» PRO 4.1</span>
         <span>· Научно-исследовательский проект (Тема № 9)</span>
       </div>
       <div>РАНХиГС · Курс «Русский язык как государственный» · 2026</div>
@@ -790,19 +765,20 @@
     <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
       <div>
         <span class="text-[10px] font-bold text-amber-700 uppercase tracking-widest block">Примерка в реальной жизни</span>
-        <h4 id="preview-modal-title" class="text-base font-bold text-slate-900 mt-0.5">Как название выглядит на носителях</h4>
+        <h4 id="preview-modal-title" class="text-base font-bold text-slate-900 mt-0.5">Как название выглядит и диктуется</h4>
       </div>
-      <button id="btn-close-preview" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition font-bold cursor-pointer text-xs">✕</button>
+      <button id="btn-close-preview" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition font-bold cursor-pointer text-xs">✕</button>
     </div>
 
-    <div class="flex justify-center gap-1.5 p-1 bg-slate-100 rounded-xl mb-5">
-      <button id="env-btn-sign" class="mockup-env-tab active flex-1 text-center cursor-pointer">Фасадная вывеска</button>
-      <button id="env-btn-tg" class="mockup-env-tab flex-1 text-center cursor-pointer">Telegram-канал</button>
-      <button id="env-btn-search" class="mockup-env-tab flex-1 text-center cursor-pointer">Поиск в Яндексе</button>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-slate-100 rounded-xl mb-5">
+      <button id="env-btn-sign" type="button" class="mockup-env-tab active text-center cursor-pointer">Вывеска</button>
+      <button id="env-btn-tg" type="button" class="mockup-env-tab text-center cursor-pointer">Telegram</button>
+      <button id="env-btn-search" type="button" class="mockup-env-tab text-center cursor-pointer">Яндекс</button>
+      <button id="env-btn-phone" type="button" class="mockup-env-tab text-center cursor-pointer">Диктовка</button>
     </div>
 
     <div id="preview-view-sign" class="py-12 px-6 text-center border border-slate-200 rounded-2xl bg-gradient-to-b from-slate-100 via-white to-slate-100 relative shadow-inner">
-      <div class="text-[9px] tracking-widest text-slate-400 uppercase mb-2 font-mono">Архитектурный фасад здания</div>
+      <div class="text-[9px] tracking-widest text-slate-400 uppercase mb-2 font-mono">Архитектурный фасад здания (ФЗ № 53-ФЗ)</div>
       <div id="preview-sign-name" class="text-3xl sm:text-5xl font-black tracking-wider uppercase text-[#071518]"></div>
       <div class="text-[9px] tracking-widest text-amber-700 uppercase mt-3 font-mono font-bold">ОФИЦИАЛЬНОЕ ПРЕДСТАВИТЕЛЬСТВО</div>
     </div>
@@ -812,9 +788,7 @@
         <div class="flex items-center gap-3">
           <div id="preview-tg-avatar" class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-white shadow-sm text-base"></div>
           <div>
-            <div class="flex items-center gap-1.5">
-              <span id="preview-tg-name" class="text-sm font-bold text-slate-900"></span>
-            </div>
+            <span id="preview-tg-name" class="text-sm font-bold text-slate-900 block"></span>
             <div class="text-[11px] text-slate-500">Официальный верифицированный канал компании</div>
           </div>
         </div>
@@ -834,63 +808,89 @@
         <div id="preview-search-desc" class="text-xs text-slate-600 leading-relaxed pt-0.5"></div>
       </div>
     </div>
+
+    <div id="preview-view-phone" class="hidden py-1">
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Тест диктовки по телефону</span>
+          <button id="preview-speak-btn" type="button" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-bold text-[11px] cursor-pointer">Послушать вслух</button>
+        </div>
+        <div id="preview-phone-spelling" class="text-lg font-mono font-black text-slate-900 tracking-widest bg-white p-3 rounded-xl border border-slate-200 text-center"></div>
+        <div id="preview-phone-note" class="text-xs text-slate-600 leading-relaxed"></div>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- МОДАЛЬНОЕ ОКНО: ПАСПОРТ БРЕНДА -->
 <div id="passport-modal" class="fixed inset-0 z-50 bg-[#060E11]/80 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
   <div class="max-w-xl w-full p-6 sm:p-8 bg-white text-slate-900 shadow-2xl relative my-8 border border-amber-300/40 rounded-3xl overflow-hidden" id="passport-print-zone">
-
     <div class="flex items-start justify-between pb-3 mb-4 border-b border-slate-100 relative z-10">
       <div>
         <span class="text-[10px] font-bold text-amber-700 uppercase tracking-widest block">Экспертный разбор названия</span>
         <h3 class="text-xl font-black text-slate-900 tracking-tight mt-0.5">Паспорт бренда</h3>
       </div>
-      <button id="btn-close-passport" class="no-print w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer text-xs">✕</button>
+      <button id="btn-close-passport" type="button" class="no-print w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold cursor-pointer text-xs">✕</button>
     </div>
 
-    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-slate-50 border border-amber-200 mb-5 flex items-center justify-between relative z-10">
+    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-slate-50 border border-amber-200 mb-4 flex items-center justify-between relative z-10">
       <div>
-        <div id="pass-name" class="text-3xl font-black text-[#071518]"></div>
-        <div id="pass-translit" class="text-xs text-slate-500 font-mono mt-0.5"></div>
+        <div class="flex items-center gap-2">
+          <div id="pass-name" class="text-3xl font-black text-[#071518]"></div>
+          <button id="pass-speak-btn" type="button" title="Озвучить название" class="no-print w-8 h-8 rounded-full bg-amber-400/25 hover:bg-amber-400 text-amber-950 flex items-center justify-center transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap mt-0.5">
+          <span id="pass-translit" class="text-xs text-slate-500 font-mono"></span>
+          <span id="pass-domain-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">проверка домена...</span>
+        </div>
       </div>
       <div class="text-right">
         <div id="pass-score" class="text-3xl font-black text-amber-600"></div>
-        <div class="text-[10px] font-bold text-slate-400 uppercase">Оценка легкости имени</div>
+        <div class="text-[10px] font-bold text-slate-400 uppercase">Индекс силы имени</div>
       </div>
     </div>
 
-    <div class="space-y-4 text-xs relative z-10">
+    <div class="space-y-3.5 text-xs relative z-10">
       <div class="p-4 rounded-xl border border-slate-200 bg-white">
-        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">1. Какое впечатление производит на людей</div>
+        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">1. Фоносемантика (впечатление на слух)</div>
         <div id="pass-summary" class="font-bold text-slate-900 text-sm mb-1"></div>
         <ul id="pass-bullets" class="space-y-1 text-slate-600 text-[11px]"></ul>
       </div>
 
       <div class="p-4 rounded-xl border border-slate-200 bg-white">
-        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">2. Шансы на регистрацию товарного знака</div>
+        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">2. Правовой статус (ст. 1483 ГК РФ и ФЗ № 53-ФЗ)</div>
         <div id="pass-mktu" class="font-bold text-slate-900 text-xs"></div>
         <div id="pass-mktu-desc" class="text-slate-500 text-[11px] mt-0.5 mb-2"></div>
-        <div id="pass-protect-status" class="text-[11px] font-semibold text-slate-800 bg-slate-50 border border-slate-200 p-2.5 rounded-lg"></div>
+        <div id="pass-protect-status" class="text-[11px] font-semibold text-slate-800 bg-slate-50 border border-slate-200 p-2.5 rounded-lg mb-1.5"></div>
+        <div id="pass-law53-status" class="text-[11px] font-semibold text-emerald-900 bg-emerald-50/70 border border-emerald-200 p-2 rounded-lg"></div>
       </div>
 
       <div class="p-4 rounded-xl border border-slate-200 bg-white">
-        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">3. Рекомендованные цвета бренда</div>
-        <div class="text-slate-500 text-[11px] mb-2.5">
-          Эти оттенки подсознательно совпадают со звуками слова по шкале фоносемантики:
-        </div>
-        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1.5">3. Результаты 3 практических стресс-тестов</div>
+        <ul id="pass-stress-list" class="space-y-1.5 text-[11px] text-slate-700"></ul>
+      </div>
+
+      <div class="p-4 rounded-xl border border-slate-200 bg-white">
+        <div class="font-bold text-amber-800 uppercase tracking-wider text-[10px] mb-1">4. Рекомендованные цвета бренда (Журавлёв)</div>
+        <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100 mt-1.5">
           <div id="pass-palette-names" class="text-slate-800 text-xs font-bold"></div>
           <div id="pass-palette-swatches" class="flex items-center gap-1.5"></div>
         </div>
       </div>
     </div>
 
-    <div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 no-print relative z-10">
+    <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 no-print relative z-10">
       <span>Бюро «КЛЮЧ» · 2026</span>
-      <button onclick="window.print()" class="px-5 py-2.5 btn-primary rounded-xl transition cursor-pointer text-xs">
-        Распечатать паспорт
-      </button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <a id="pass-patent-link" href="#" target="_blank" rel="noopener" data-copy-query="" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition text-xs">Реестр знаков ↗</a>
+        <a id="pass-domain-link" href="#" target="_blank" rel="noopener" data-copy-query="" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition text-xs">Домен .RU ↗</a>
+        <button type="button" onclick="window.print()" class="px-4 py-2.5 btn-primary rounded-xl transition cursor-pointer text-xs">Распечатать</button>
+      </div>
     </div>
   </div>
 </div>
@@ -901,8 +901,25 @@
   <span id="toast-message">Уведомление</span>
 </div>
 
-<!-- СКРИПТ: ВИТРИНА И ЛАБОРАТОРИЯ -->
+<!-- СКРИПТ 1: ВИТРИНА И ЛАБОРАТОРИЯ -->
 <script>
+  window.speakRussianWord = function(word) {
+    const clean = String(word || '').trim();
+    if (!clean) return;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      const utter = new SpeechSynthesisUtterance(clean.toLowerCase());
+      utter.lang = 'ru-RU';
+      const voices = window.speechSynthesis.getVoices();
+      const ruVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+      if (ruVoice) utter.voice = ruVoice;
+      utter.rate = 0.92;
+      utter.pitch = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+  };
+
   const sampleWords = {
     atlant: {
       name: 'АТЛАНТ',
@@ -960,26 +977,22 @@
   function switchSampleWord(key) {
     const data = sampleWords[key];
     if (!data) return;
-
     ['atlant', 'verida', 'blik'].forEach(k => {
       const btn = document.getElementById(`btn-word-${k}`);
       if (btn) btn.classList.toggle('active', k === key);
     });
-
     document.getElementById('card-name').textContent = data.name;
     document.getElementById('card-tone').textContent = data.tone;
     document.getElementById('card-score').textContent = data.score;
     document.getElementById('card-mktu').textContent = data.mktu;
     document.getElementById('card-phonetics').textContent = data.phonetics;
     document.getElementById('card-glow').style.backgroundColor = data.glowColor;
-
     document.getElementById('mock-sign-word').textContent = data.name;
     document.getElementById('mock-tg-title').textContent = data.name.charAt(0) + data.name.slice(1).toLowerCase();
     document.getElementById('mock-tg-avatar').textContent = data.avatar;
     document.getElementById('mock-tg-avatar').style.backgroundColor = data.avatarBg;
     document.getElementById('mock-search-domain').textContent = data.domain;
     document.getElementById('mock-search-header').textContent = `${data.name.charAt(0) + data.name.slice(1).toLowerCase()} — Официальный сайт компании`;
-
     const grid = document.getElementById('swatches-grid');
     grid.innerHTML = data.swatches.map(s => `
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between">
@@ -1016,12 +1029,12 @@
     },
     coffee: {
       botWord: 'КофеТоп-Лаб',
-      botDesc: 'Склейка из англицизмов и приставок-паразитов (-Топ, -Лаб). Размытый образ.',
+      botDesc: 'Склейка из англицизмов и приставок-паразитов (-Топ, -Лаб). Нарушение ФЗ № 53-ФЗ.',
       botP1: '<b>Семантическая пустота:</b> приставка «Лаб» относится к лабораториям, а не к зерну и теплу.',
       botP2: '<b>Торговый шум:</b> сотни одинаковых названий с корнем «Кофе-» теряются на вывесках города.',
       labWord: 'Жернов',
       labDesc: 'Традиция ремесленного помола и тепла. Исконный корень, вызывающий доверие.',
-      labP1: '<b>Охраноспособность:</b> чистая регистрация в сфере напитков.',
+      labP1: '<b>Охраноспособность и ФЗ № 53-ФЗ:</b> чистая кириллица и лёгкая регистрация в сфере напитков.',
       labP2: '<b>Психоакустика Журавлёва:</b> звонкий сонорный [р] и мягкий [в] передают крафтовость.'
     },
     tech: {
@@ -1039,17 +1052,14 @@
   function setBattleCategory(cat) {
     const d = battlePresets[cat];
     if (!d) return;
-
     ['build', 'coffee', 'tech'].forEach(k => {
       const btn = document.getElementById(`btn-bat-${k}`);
       if (btn) btn.classList.toggle('active', k === cat);
     });
-
     document.getElementById('bat-bot-word').textContent = d.botWord;
     document.getElementById('bat-bot-desc').textContent = d.botDesc;
     document.getElementById('bat-bot-p1').innerHTML = d.botP1;
     document.getElementById('bat-bot-p2').innerHTML = d.botP2;
-
     document.getElementById('bat-lab-word').textContent = d.labWord;
     document.getElementById('bat-lab-desc').textContent = d.labDesc;
     document.getElementById('bat-lab-p1').innerHTML = d.labP1;
@@ -1057,31 +1067,56 @@
   }
 </script>
 
-<!-- СКРИПТ: ДВИЖОК ОНОМАСТИКИ И AI-СИНТЕЗАТОР -->
+<!-- СКРИПТ 2: ДВИЖОК ОНОМАСТИКИ И AI-СИНТЕЗАТОР -->
 <script>
   (function() {
     'use strict';
 
     const DEFAULT_PROXYAPI_KEY = "sk-769EvNZZ1rBLanX2ZgQ4gTcXsoiobl0g";
-    const PROXYAPI_ENDPOINT = "https://api.proxyapi.ru/openai/v1/chat/completions";
-    // Каскад моделей: если первая недоступна на шлюзе, автоматически сработает следующая
-    const AI_MODEL_CHAIN = [
-      "google/gemini-2.5-flash",
-      "gpt-4o-mini",
-      "gpt-4o"
+    const AI_ENDPOINTS = [
+      { type: "openai", url: "https://api.proxyapi.ru/v1/chat/completions", model: "google/gemini-3.8-flash", extra: { reasoning_effort: "low" } },
+      { type: "openai", url: "https://api.proxyapi.ru/v1/chat/completions", model: "google/gemini-3.8-flash", extra: {} },
+      { type: "gemini", url: "https://api.proxyapi.ru/google/v1beta/models/gemini-3.8-flash:generateContent", model: "gemini-3.8-flash" },
+      { type: "gemini", url: "https://api.proxyapi.ru/v1beta/models/gemini-3.8-flash:generateContent", model: "gemini-3.8-flash" }
     ];
+
+    const domainStatusCache = new Map();
+
+    async function probeRuDomain(domain) {
+      const cleanDomain = String(domain || '').toLowerCase().trim();
+      if (!cleanDomain || !cleanDomain.endsWith('.ru')) return null;
+      if (domainStatusCache.has(cleanDomain)) return domainStatusCache.get(cleanDomain);
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(cleanDomain)}&type=NS`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const status = (data.Status === 3) ? 'free' : ((data.Status === 0 && Array.isArray(data.Answer) && data.Answer.length > 0) ? 'taken' : 'unknown');
+        domainStatusCache.set(cleanDomain, status);
+        return status;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyDomainBadge(el, status) {
+      if (!el || !status || status === 'unknown') return;
+      if (status === 'free') {
+        el.textContent = 'Свободен .RU';
+        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else if (status === 'taken') {
+        el.textContent = 'Занят .RU';
+        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+      }
+    }
 
     function getApiKey() {
       return (localStorage.getItem('kluch_proxyapi_key') || DEFAULT_PROXYAPI_KEY).trim();
     }
-
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
     function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').trim(); }
     function letters(s) { return norm(s).replace(/[^a-zа-я]/gi, ''); }
@@ -1090,27 +1125,37 @@
     const CONSONANTS_RU = new Set(Array.from('бвгджзйклмнпрстфхцчшщ'));
     const SONORANTS_SOFT_RU = new Set(Array.from('лмнрйчщв'));
 
-    // Стоп-слова канцелярита и штампов (ст. 1483 ГК РФ и ФЗ № 53-ФЗ)
     const BUREAUCRATIC_PATTERNS = [
-      /строй/i, /финанс/i, /бизнес/i, /групп/i, /сервис/i, /центр/i,
+      /стройкомплект/i, /финанс/i, /бизнес/i, /групп/i, /сервис/i, /центр/i,
       /комитет/i, /содейств/i, /инициатив/i, /ресурс/i, /комплект/i,
-      /снаб/i, /мед/i, /софт/i, /тех/i, /плюс/i, /лаб/i, /топ/i,
-      /сити/i, /экспресс/i, /альфа/i, /управлен/i, /фонд/i, /агентств/i,
-      /координац/i, /компетенц/i, /добровольч/i, /развит/i, /поддержк/i
+      /снаб/i, /софт/i, /плюс/i, /лаб/i, /сити/i, /экспресс/i, /управлен/i,
+      /фонд/i, /агентств/i, /координац/i, /компетенц/i, /добровольч/i,
+      /развит/i, /поддержк/i, /маркет/i, /смарт/i, /хаб/i, /фуд/i, /профи/i, /эксперт/i
     ];
 
-    // Расширенный словарь известных образных метафор (чтобы ни одна метафора не потерялась)
     const KNOWN_METAPHORS = new Set([
       'точка', 'берег', 'причал', 'исток', 'тракт', 'маяк', 'самокат',
       'островок', 'сплав', 'знание', 'среда', 'вектор', 'атлант', 'опора',
-      'зенит', 'ярус', 'блик', 'светло', 'фарфор', 'ясно', 'зерно', 'жернов',
+      'зенит', 'ярус', 'блик', 'жемчуг', 'фарфор', 'луч', 'зерно', 'жернов',
       'квант', 'ядро', 'вершина', 'поток', 'сфера', 'рубеж', 'гранит', 'ладья',
       'росток', 'компас', 'штурвал', 'пристань', 'гавань', 'очаг', 'улей', 'нить',
       'купол', 'свод', 'мост', 'ключ', 'порог', 'кров', 'гнездо', 'тепло',
-      'искра', 'луч', 'колос', 'хлеб', 'сливки', 'корица', 'мята', 'шафран',
+      'искра', 'колос', 'хлеб', 'сливки', 'корица', 'мята', 'шафран',
       'весы', 'щит', 'кодекс', 'право', 'устав', 'грань', 'парус', 'ветер',
-      'кедр', 'сосна', 'янтарь', 'жемчуг', 'аккорд', 'ритм', 'пульс', 'дыхание',
-      'ладонь', 'крыло', 'верность', 'забота', 'радуга', 'солнце', 'роса', 'ручей'
+      'кедр', 'сосна', 'янтарь', 'аккорд', 'ритм', 'пульс', 'дыхание',
+      'ладонь', 'крыло', 'верность', 'забота', 'радуга', 'солнце', 'роса', 'ручей',
+      'гранат', 'якорь', 'кристалл', 'симфония', 'палитра', 'оазис', 'флагман',
+      'стрела', 'блеск', 'свежесть', 'белизна', 'сияние', 'чистота', 'воздух',
+      'капля', 'лёд', 'снег', 'иней', 'шелк', 'бархат', 'лазурь', 'нефрит',
+      'мотор', 'сталь', 'броня', 'колесо', 'курс', 'форсаж', 'драйв',
+      'фасон', 'крой', 'силуэт', 'ткань', 'лента', 'узор', 'стиль',
+      'дуб', 'клён', 'ясень', 'уют', 'терем', 'палата', 'мастер',
+      'бутон', 'лепесток', 'пион', 'лаванда', 'лилия', 'сад', 'оранжерея',
+      'квартал', 'улица', 'двор', 'усадьба', 'крыша', 'стена', 'фундамент',
+      'темп', 'рывок', 'сила', 'тонус', 'баланс', 'грация', 'пластика',
+      'азбука', 'школа', 'навигатор', 'факел', 'светоч', 'олимп',
+      'рупор', 'импульс', 'магнит', 'резонанс', 'фокус', 'сигнал', 'волна',
+      'горизонт', 'маршрут', 'привал', 'тропа', 'верста', 'простор'
     ]);
 
     function hasHeavyConsonantCluster(cleanWord) {
@@ -1118,7 +1163,7 @@
       for (const ch of cleanWord) {
         if (CONSONANTS_RU.has(ch)) {
           streak++;
-          if (streak >= 3) return true;
+          if (streak >= 4) return true;
         } else {
           streak = 0;
         }
@@ -1140,6 +1185,33 @@
         }
         res = res.replace(/[^a-z0-9]/gi, '');
         return res ? (res.charAt(0).toUpperCase() + res.slice(1)) : 'Brand';
+      },
+      analyzeDictation(word, translitStr) {
+        const w = norm(word);
+        const trickyChars = [];
+        const mapNotes = {
+          'ж': '«ж» (zh)', 'щ': '«щ» (shch)', 'ц': '«ц» (ts)',
+          'ы': '«ы» (y)', 'ю': '«ю» (yu)', 'я': '«я» (ya)',
+          'х': '«х» (kh/h)', 'ч': '«ч» (ch)', 'ш': '«ш» (sh)', 'й': '«й» (y/i)'
+        };
+        for (const ch of w) {
+          if (mapNotes[ch] && !trickyChars.includes(mapNotes[ch])) trickyChars.push(mapNotes[ch]);
+        }
+        const spelled = `${translitStr.toUpperCase().split('').join(' - ')} . R U`;
+        if (trickyChars.length === 0) {
+          return {
+            ok: true,
+            spelled,
+            shortStatus: 'Однозначная латиница — пишется как слышится',
+            detail: `Диктуется без уточнений по буквам: ${translitStr.toLowerCase()}.ru (отсутствуют шипящие и йотированные гласные).`
+          };
+        }
+        return {
+          ok: trickyChars.length === 1,
+          spelled,
+          shortStatus: `При диктовке уточнить: ${trickyChars.join(', ')}`,
+          detail: `Написание ${translitStr.toLowerCase()}.ru требует пояснения для ${trickyChars.join(', ')}.`
+        };
       }
     };
 
@@ -1159,9 +1231,7 @@
         const w = letters(word);
         const palette = [];
         for (let ch of w) {
-          if (this.colors[ch] && !palette.some(p => p.hex === this.colors[ch].hex)) {
-            palette.push(this.colors[ch]);
-          }
+          if (this.colors[ch] && !palette.some(p => p.hex === this.colors[ch].hex)) palette.push(this.colors[ch]);
         }
         if (!palette.length) palette.push({ name: 'Индиго', hex: '#4338CA', reason: 'надежность' });
         return palette.slice(0, 2);
@@ -1172,89 +1242,79 @@
       analyze(word, raw, customNote = '') {
         const w = letters(word).toLowerCase();
         const bullets = [];
-
         const hasR = w.includes('р');
         const sonors = [...new Set(w.split('').filter(ch => 'лмнйчщв'.includes(ch)))];
         const stops = [...new Set(w.split('').filter(ch => 'ктпбдг'.includes(ch)))];
-        const softVowels = [...new Set(w.split('').filter(ch => 'еиюя'.includes(ch)))];
-        const openVowels = [...new Set(w.split('').filter(ch => 'аоу'.includes(ch)))];
+        const fricatives = [...new Set(w.split('').filter(ch => 'сзшжфхц'.includes(ch)))];
+        const vowelsList = w.split('').filter(ch => VOWELS_RU.has(ch));
+        const softVowels = [...new Set(vowelsList.filter(ch => 'еиюя'.includes(ch)))];
+        const openVowels = [...new Set(vowelsList.filter(ch => 'аоу'.includes(ch)))];
         const isLong = w.length > 9 || /\s|-/.test(raw);
         const hasCluster = hasHeavyConsonantCluster(w);
+        const syllables = vowelsList.length || 1;
 
-        if (customNote) {
-          bullets.push(escapeHtml(customNote));
-        }
+        if (customNote) bullets.push(escapeHtml(customNote));
+        if (isLong) bullets.push(`<b>Перегруз памяти (закон Миллера):</b> длина ${w.length} букв превышает порог мгновенного считывания (3–7 букв).`);
+        if (hasCluster) bullets.push(`<b>Сложная артикуляция:</b> длинный стык согласных затрудняет «тест такси» и диктовку.`);
+        if (stops.length) bullets.push(`Твердые согласные <b>[${stops.join(', ').toUpperCase()}]</b> создают крепкий, собранный контур слова.`);
+        if (sonors.length) bullets.push(`Сонорные и плавные <b>[${sonors.join(', ').toUpperCase()}]</b> обеспечивают лёгкость произношения и доверие на слух.`);
+        if (hasR && !isLong) bullets.push(`Вибрант <b>[Р]</b> добавляет энергию, динамику и выразительный акцент.`);
+        if (openVowels.length && !isLong) bullets.push(`Открытые гласные <b>[${openVowels.join(', ').toUpperCase()}]</b> придают объём, тепло и масштаб.`);
+        else if (softVowels.length && !isLong) bullets.push(`Светлые гласные <b>[${softVowels.join(', ').toUpperCase()}]</b> сообщают ясность, лёгкость и чистоту.`);
 
-        if (isLong) {
-          bullets.push(`<b>Перегруз памяти (закон Миллера):</b> длина ${w.length} букв превышает порог мгновенного считывания (5–7 букв).`);
-        }
-        if (hasCluster) {
-          bullets.push(`<b>Сложная артикуляция:</b> стык из 3+ согласных подряд затрудняет «тест диктовки» по телефону.`);
-        }
-        if (stops.length) {
-          bullets.push(`Твердые согласные <b>[${stops.join(', ').toUpperCase()}]</b> создают крепкий, собранный контур слова.`);
-        }
-        if (sonors.length) {
-          bullets.push(`Сонорные и плавные <b>[${sonors.join(', ').toUpperCase()}]</b> обеспечивают лёгкость произношения и доверие на слух.`);
-        }
-        if (hasR && !isLong) {
-          bullets.push(`Звук <b>[Р]</b> добавляет энергию, динамику и выразительный акцент.`);
-        }
-        if (openVowels.length && !isLong) {
-          bullets.push(`Открытые гласные <b>[${openVowels.join(', ').toUpperCase()}]</b> придают объём, тепло и масштаб.`);
-        } else if (softVowels.length && !isLong) {
-          bullets.push(`Светлые гласные <b>[${softVowels.join(', ').toUpperCase()}]</b> сообщают ясность, лёгкость и современный тон.`);
-        }
-
-        // Уникальное, осмысленное резюме звучания по методике А. П. Журавлёва
         let summary = 'Гармоничный баланс силы и ясности';
-        if (isLong) {
-          summary = 'Канцелярский перегруз, тяжело запомнить';
-        } else if (w.endsWith('а') && softVowels.length >= 1 && sonors.length >= 1) {
-          summary = 'Мягкое доверие, забота и открытость';
-        } else if (sonors.length > stops.length && openVowels.includes('о')) {
-          summary = 'Тёплый, душевный и располагающий тон';
-        } else if (sonors.length > stops.length) {
-          summary = 'Дружелюбный, гармоничный и лёгкий тон';
-        } else if (hasR && stops.length >= 2) {
-          summary = 'Лидерство, напор и твёрдый фундамент';
-        } else if (hasR && stops.length === 1) {
-          summary = 'Динамика, энергия и уверенный импульс';
-        } else if (stops.length >= 2 && softVowels.includes('и')) {
-          summary = 'Технологическая точность и ясность';
-        } else if (stops.length >= 2) {
-          summary = 'Собранность, надёжность и порядок';
-        }
+        if (isLong) summary = 'Канцелярский перегруз, тяжело запомнить';
+        else if (syllables === 1 && stops.length >= 1) summary = 'Мгновенный фокус, чистота и точность';
+        else if (w.includes('л') && softVowels.includes('и') && softVowels.includes('е')) summary = 'Светлая эстетика, забота и гармония';
+        else if (w.includes('м') && openVowels.includes('о')) summary = 'Тёплый уют, спокойствие и комфорт';
+        else if (w.includes('в') && softVowels.includes('е') && w.includes('д')) summary = 'Искреннее доверие, надёжность и покой';
+        else if (w.includes('в') && fricatives.includes('с')) summary = 'Чистота, лёгкость и естественный баланс';
+        else if (sonors.length > stops.length && openVowels.includes('о')) summary = 'Тёплый, душевный и располагающий тон';
+        else if (sonors.length > stops.length && w.endsWith('а')) summary = 'Мягкое доверие, открытость и участие';
+        else if (sonors.length > stops.length) summary = 'Дружелюбный, плавный и лёгкий тон';
+        else if (hasR && stops.length >= 2) summary = 'Лидерство, напор и твёрдый фундамент';
+        else if (hasR && stops.length === 1) summary = 'Динамика, энергия и уверенный импульс';
+        else if (stops.length >= 2 && softVowels.includes('и')) summary = 'Технологическая точность и ясность';
+        else if (stops.length >= 2) summary = 'Собранность, порядок и уверенность';
 
-        return { summary, bullets: bullets.slice(0, 3) };
+        return { summary, bullets: bullets.slice(0, 3), syllables };
       }
     };
 
     const NamingScorer = {
       detectMKTU(industryStr, wordName) {
         const text = `${industryStr} ${wordName}`.toLowerCase();
-        if (/(строит|монтаж|ремонт|кран|вышк|производств|завод|металл|опор|техник|архитект)/i.test(text)) {
-          return { code: 'Класс 37', name: 'Строительство, техника и монтаж', desc: 'Строительные работы, оборудование и монтаж' };
+        if (/(строит|монтаж|ремонт|кран|вышк|производств|завод|металл|опор|техник|архитект|клининг|уборк|химчист|мойк|автосервис|детейлинг)/i.test(text)) {
+          return { code: 'Класс 37', name: 'Строительство, клининг и ремонт', desc: 'Строительные работы, уборка, чистка, ремонт и монтаж' };
         }
-        if (/(логист|транспорт|доставк|груз|склад|перевоз|тракт)/i.test(text)) {
-          return { code: 'Класс 39', name: 'Логистика и перевозки', desc: 'Транспортировка, хранение, перевозки' };
+        if (/(логист|транспорт|доставк|груз|склад|перевоз|тракт|туризм|путешеств)/i.test(text)) {
+          return { code: 'Класс 39', name: 'Логистика, туризм и перевозки', desc: 'Транспортировка, хранение, организация поездок' };
         }
-        if (/(стомат|зуб|клиник|медицин|врач|улыбк|лечен|здоровье|ветерин|животн|приют)/i.test(text)) {
-          return { code: 'Класс 44', name: 'Медицина, уход и ветеринария', desc: 'Медицинская помощь, уход и реабилитация' };
+        if (/(стомат|зуб|клиник|медицин|врач|улыбк|лечен|здоровье|ветерин|животн|приют|красот|косметол|салон|маникюр|барбер|спа)/i.test(text)) {
+          return { code: 'Класс 44', name: 'Медицина, красота и уход', desc: 'Медицинская помощь, салоны красоты и ветеринария' };
         }
-        if (/(it|софт|код|платформ|ии|безопасн|финтех|данн|программ|api|банк)/i.test(text)) {
-          return { code: 'Класс 42 / 36', name: 'IT, финансы и разработка', desc: 'Программное обеспечение и финансовые сервисы' };
+        if (/(недвижим|риелтор|ипотек|финанс|банк|инвест|страхов)/i.test(text)) {
+          return { code: 'Класс 36', name: 'Финансы и недвижимость', desc: 'Операции с недвижимостью и финансовые услуги' };
         }
-        if (/(кофе|еда|ресторан|кафе|пекарн|выпеч|бар|чай|сыр|кондитер|кулинар)/i.test(text)) {
-          return { code: 'Класс 43', name: 'Общепит, пекарни и гастрономия', desc: 'Кофейни, пекарни, рестораны и общепит' };
+        if (/(it|софт|код|платформ|ии|безопасн|финтех|данн|программ|api|приложен)/i.test(text)) {
+          return { code: 'Класс 42', name: 'IT, софт и разработка', desc: 'Программное обеспечение и цифровые сервисы' };
         }
-        if (/(соц|волонтер|благотвор|молодеж|просвет|помощ|обществен|город|дет|сад|школ|курсы|образов)/i.test(text)) {
-          return { code: 'Класс 41 / 45', name: 'Образование и социальные проекты', desc: 'Просвещение, помощь и общественные инициативы' };
+        if (/(кофе|еда|ресторан|кафе|пекарн|выпеч|бар|чай|сыр|кондитер|кулинар|отель|гостиниц)/i.test(text)) {
+          return { code: 'Класс 43', name: 'Общепит, пекарни и гостеприимство', desc: 'Кофейни, пекарни, рестораны и отели' };
+        }
+        if (/(одежд|обув|мода|ателье|текстил|фэшн)/i.test(text)) {
+          return { code: 'Класс 25', name: 'Одежда, обувь и мода', desc: 'Пошив и бренды одежды и аксессуаров' };
+        }
+        if (/(мебел|интерьер|декор)/i.test(text)) {
+          return { code: 'Класс 20', name: 'Мебель и интерьер', desc: 'Производство и дизайн мебели и предметов интерьера' };
+        }
+        if (/(соц|волонтер|благотвор|молодеж|просвет|помощ|обществен|город|дет|сад|школ|курсы|образов|фитнес|спорт|йог)/i.test(text)) {
+          return { code: 'Класс 41 / 45', name: 'Образование, спорт и соцпроекты', desc: 'Обучение, спорт, помощь и общественные инициативы' };
         }
         if (/(юрид|право|адвокат|суд|закон|нотариус)/i.test(text)) {
           return { code: 'Класс 45', name: 'Юридические и правовые услуги', desc: 'Правовая защита и сопровождение' };
         }
-        return { code: 'Класс 35', name: 'Торговля и услуги', desc: 'Продажи, дистрибуция и реклама' };
+        return { code: 'Класс 35', name: 'Торговля и услуги', desc: 'Продажи, маркетплейсы, маркетинг и реклама' };
       },
 
       score(rawName, meta = {}) {
@@ -1262,7 +1322,7 @@
         const clean = letters(raw);
         const len = clean.length || 1;
         const wordCount = raw.split(/[\s-]+/).filter(Boolean).length;
-
+        const hasLatin = /[a-z]/i.test(raw);
         const matchedStamp = BUREAUCRATIC_PATTERNS.some(rx => rx.test(raw));
         const isTooLong = len > 9 || wordCount > 1;
         const hasCluster = hasHeavyConsonantCluster(clean);
@@ -1274,29 +1334,40 @@
         }
 
         let score = 68;
-        if (len >= 4 && len <= 7 && wordCount === 1) score += 16;
+        if (len >= 3 && len <= 7 && wordCount === 1) score += 16;
         else if (len === 8 && wordCount === 1) score += 10;
         else if (len > 12 || wordCount >= 3) score -= 28;
         else if (len > 9 || wordCount === 2) score -= 16;
 
         const vowelRatio = vowels / len;
-        if (vowelRatio >= 0.33 && vowelRatio <= 0.6) score += 7;
+        if (vowelRatio >= 0.25 && vowelRatio <= 0.6) score += 7;
         score += Math.min(6, Math.round((sonorants / len) * 14));
         if (VOWELS_RU.has(clean[clean.length - 1])) score += 2;
         if (hasCluster) score -= 9;
         if (matchedStamp) score -= 32;
-
-        score = Math.max(24, Math.min(score, 98));
+        if (hasLatin) score -= 18;
+        score = Math.max(20, Math.min(score, 98));
 
         const humanSound = HumanSoundAnalyzer.analyze(clean, raw, meta.phoneticNote || '');
         const palette = BrandColorEngine.getPalette(clean);
         const translitStr = TranslitEngine.convert(clean);
+        const domainName = `${translitStr.toLowerCase()}.ru`;
+        const dictation = TranslitEngine.analyzeDictation(clean, translitStr);
 
         let mktuInfo = (meta.manualMktu && meta.manualMktu !== 'auto')
           ? { code: `Класс ${meta.manualMktu}`, name: 'Выбранная сфера', desc: 'Категория для регистрации в Роспатенте' }
           : this.detectMKTU(meta.industry || '', raw);
 
         const isMetaphor = meta.type === 'metaphor' || KNOWN_METAPHORS.has(clean);
+
+        let law53Status;
+        if (hasLatin) {
+          law53Status = { ok: false, text: 'ФЗ № 53-ФЗ: Нарушение — использована латиница, на вывеске потребуется дублирующий перевод на русский язык.' };
+        } else if (matchedStamp) {
+          law53Status = { ok: false, text: 'ФЗ № 53-ФЗ: Содержит канцелярские штампы или неоправданные заимствования («лаб», «софт», «маркет»).' };
+        } else {
+          law53Status = { ok: true, text: 'ФЗ № 53-ФЗ: Полное соответствие закону о государственном языке (чистая кириллица без иноязычных вкраплений).' };
+        }
 
         let patentPurity;
         if (matchedStamp || isTooLong) {
@@ -1311,7 +1382,7 @@
             strategyLabel: 'Метафора',
             label: 'Метафора · ст. 1483 ГК РФ',
             badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-            note: 'Общеупотребительное русское слово со сдвигом контекста. Не описывает услугу напрямую и легко регистрируется как товарный знак.'
+            note: 'Общеупотребительное русское существительное со сдвигом контекста. Не описывает услугу напрямую и легко регистрируется как товарный знак.'
           };
         } else {
           patentPurity = {
@@ -1322,34 +1393,53 @@
           };
         }
 
+        const stressTests = [
+          {
+            ok: !hasCluster && wordCount === 1,
+            title: '01 · Тест в шуме (Тест такси)',
+            desc: (!hasCluster && wordCount === 1)
+              ? `Пройден: ${humanSound.syllables} ${humanSound.syllables === 1 ? 'слог' : (humanSound.syllables < 5 ? 'слога' : 'слогов')} без тяжёлого стыка согласных — чётко слышно в городском шуме.`
+              : 'Риск: стечение согласных или несколько слов — собеседник может переспросить.'
+          },
+          { ok: dictation.ok, title: '02 · Диктовка домена по телефону', desc: dictation.detail },
+          {
+            ok: len >= 3 && len <= 7 && wordCount === 1,
+            title: '03 · Закон памяти Миллера (7±2)',
+            desc: (len >= 3 && len <= 7 && wordCount === 1)
+              ? `Пройден: ровно ${len} ${len < 5 ? 'буквы' : 'букв'} — удерживается в кратковременной памяти целиком.`
+              : `Перегруз: ${len} букв — превышает оптимальный порог быстрого запоминания (3–7 букв).`
+          }
+        ];
+
+        const registryQuery = `товарный знак "${raw}" site:onlinepatent.ru OR site:linkmark.ru OR site:znakoved.ru`;
+
         return {
-          name: raw,
-          clean,
+          name: raw, clean,
           type: isMetaphor ? 'metaphor' : 'neologism',
           slogan: meta.slogan || '',
           expectation: meta.expectation || (matchedStamp ? 'Канцелярское восприятие, низкое доверие' : 'Ясность, надёжность и доверие'),
-          totalIndex: score,
-          translitStr,
-          humanSound,
-          palette,
-          mktuInfo,
-          patentPurity,
-          patentUrl: `https://onlinepatent.ru/trademarks/?search=${encodeURIComponent(raw)}`
+          totalIndex: score, translitStr, domainName, dictation, humanSound, palette, mktuInfo, patentPurity, law53Status, stressTests,
+          patentUrl: `https://yandex.ru/search/?text=${encodeURIComponent(registryQuery)}`,
+          domainUrl: `https://www.reg.ru/whois/?dname=${encodeURIComponent(domainName)}`
         };
       }
     };
 
     class UIController {
       constructor() {
-        this.favorites = JSON.parse(localStorage.getItem('nl_favorites') || '[]');
+        try { this.favorites = JSON.parse(localStorage.getItem('nl_favorites') || '[]'); } catch (e) { this.favorites = []; }
         this.currentCandidates = [];
         this.lastAnalyzed = null;
-        this.initEvents();
+        this.currentMockItem = null;
+        this.shownNamesHistory = new Set();
+        this.lastBriefKey = '';
+        try { this.initEvents(); } catch (err) { console.error(err); }
         this.updateCounter();
       }
 
       updateCounter() {
-        document.getElementById('fav-counter').textContent = this.favorites.length;
+        const el = document.getElementById('fav-counter');
+        if (el) el.textContent = this.favorites.length;
       }
 
       showToast(msg) {
@@ -1371,9 +1461,7 @@
         }
         localStorage.setItem('nl_favorites', JSON.stringify(this.favorites));
         this.updateCounter();
-        if (!document.getElementById('sec-favorites').classList.contains('hidden')) {
-          this.renderFavs();
-        }
+        if (!document.getElementById('sec-favorites').classList.contains('hidden')) this.renderFavs();
       }
 
       switchTab(tab) {
@@ -1388,36 +1476,61 @@
         const a = document.getElementById('cm-name-a');
         const b = document.getElementById('cm-name-b');
         const c = document.getElementById('cm-name-c');
-
         if (!a.value.trim()) a.value = name;
         else if (!b.value.trim()) b.value = name;
         else c.value = name;
-
         this.switchTab('compare');
         this.showToast(`«${name}» отправлено в сравнение`);
-        if (a.value.trim() && b.value.trim()) {
-          this.handleComparison();
-        }
+        if (a.value.trim() && b.value.trim()) this.handleComparison();
       }
 
-      openPassport(c) {
+      ensureFullScored(rawItem) {
+        if (!rawItem) return null;
+        return NamingScorer.score(rawItem.name || '', rawItem);
+      }
+
+      openPassport(rawItem) {
+        const c = this.ensureFullScored(rawItem);
         if (!c) return;
         document.getElementById('pass-name').textContent = c.name;
-        document.getElementById('pass-translit').textContent = `Сайт: ${c.translitStr.toLowerCase()}.ru · ${c.mktuInfo.code}`;
+        document.getElementById('pass-translit').textContent = `Сайт: ${c.domainName} · ${c.mktuInfo.code}`;
         document.getElementById('pass-score').textContent = `${c.totalIndex}/100`;
-        
-        document.getElementById('pass-summary').textContent = c.humanSound.summary;
-        const ul = document.getElementById('pass-bullets');
-        ul.innerHTML = c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('');
+        document.getElementById('pass-speak-btn').onclick = () => window.speakRussianWord(c.name);
 
+        const patLink = document.getElementById('pass-patent-link');
+        patLink.href = c.patentUrl;
+        patLink.dataset.copyQuery = c.name;
+
+        const domLink = document.getElementById('pass-domain-link');
+        domLink.href = c.domainUrl;
+        domLink.dataset.copyQuery = c.domainName;
+
+        const domBadge = document.getElementById('pass-domain-status');
+        domBadge.textContent = 'проверка домена...';
+        domBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        probeRuDomain(c.domainName).then(st => {
+          if (st && st !== 'unknown') applyDomainBadge(domBadge, st);
+          else domBadge.textContent = c.domainName;
+        });
+
+        document.getElementById('pass-summary').textContent = c.humanSound.summary;
+        document.getElementById('pass-bullets').innerHTML = c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('');
         document.getElementById('pass-mktu').textContent = `${c.mktuInfo.code} — ${c.mktuInfo.name}`;
         document.getElementById('pass-mktu-desc').textContent = c.mktuInfo.desc;
         document.getElementById('pass-protect-status').innerHTML = `<b>${c.patentPurity.label}:</b> ${c.patentPurity.note}`;
-
+        const lawBox = document.getElementById('pass-law53-status');
+        lawBox.textContent = c.law53Status.text;
+        lawBox.className = c.law53Status.ok
+          ? 'text-[11px] font-semibold text-emerald-900 bg-emerald-50/70 border border-emerald-200 p-2 rounded-lg'
+          : 'text-[11px] font-semibold text-rose-900 bg-rose-50 border border-rose-200 p-2 rounded-lg';
+        document.getElementById('pass-stress-list').innerHTML = c.stressTests.map(st => `
+          <li class="flex items-start gap-2">
+            <span class="font-black ${st.ok ? 'text-emerald-600' : 'text-amber-600'}">${st.ok ? '✓' : '!'}</span>
+            <div><b>${st.title}:</b> ${escapeHtml(st.desc)}</div>
+          </li>
+        `).join('');
         document.getElementById('pass-palette-names').textContent = c.palette.map(p => p.name).join(' + ');
-        const swatches = document.getElementById('pass-palette-swatches');
-        swatches.innerHTML = c.palette.map(p => `<span class="w-5 h-5 rounded-full border border-slate-200" style="background-color:${p.hex}" title="${p.name}"></span>`).join('');
-
+        document.getElementById('pass-palette-swatches').innerHTML = c.palette.map(p => `<span class="w-5 h-5 rounded-full border border-slate-200" style="background-color:${p.hex}" title="${p.name}"></span>`).join('');
         document.getElementById('passport-modal').classList.remove('hidden');
       }
 
@@ -1427,19 +1540,17 @@
         const text = `${pos} ${ind}`;
         const cont = document.getElementById('cr-formula-container');
         cont.classList.remove('hidden');
-        
         let desc = "По методике А. П. Журавлёва для бизнеса, логистики и строительства лучше всего работают твёрдые звуки [Т, Р, К, П, Г] — они создают ощущение силы, прочности и надёжности.";
         if (/(уют|тепл|мягк|забот|соц|дет|приют|животн|волонтер|помощ|медиц|клиник)/.test(text)) {
           desc = "По методике А. П. Журавлёва для социальных, детских, медицинских и тёплых проектов лучше использовать мягкие и сонорные звуки [Л, М, Н’, Ч’, В] и открытые гласные [А, О, Е] — они вызывают доверие, заботу и спокойствие.";
         } else if (/(кофе|пекар|сыр|еда|кафе|вкус|гастро)/.test(text)) {
           desc = "Для гастрономии, пекарен и кофеен лучше всего подходят звонкие и объёмные звуки [Ж, Р, М, Л, В] с гласными [О, А, Е] — они вызывают ассоциации с ремеслом, теплом и насыщенным вкусом.";
-        } else if (/(эко|природ|свеж|эстет|свет|красот)/.test(text)) {
-          desc = "Для эстетических и природных проектов идеально подойдут светлые звуки [В, Л, С, Р] и гласные [И, Е, А] — они создают ощущение чистоты, лёгкости и порядка.";
+        } else if (/(клининг|чист|уборк|эко|природ|свеж|эстет|свет|красот|бьют|салон|цвет)/.test(text)) {
+          desc = "Для клининга, эстетики, красоты и природных проектов идеально подойдут светлые звуки [В, Л, С, Р, Б] и гласные [И, Е, А] — они создают ощущение чистоты, свежести, лёгкости и порядка.";
         }
-
         cont.innerHTML = `
           <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 relative text-xs">
-            <button onclick="document.getElementById('cr-formula-container').classList.add('hidden')" class="absolute top-3.5 right-4 text-slate-400 hover:text-slate-800 font-bold cursor-pointer text-sm">✕</button>
+            <button type="button" onclick="document.getElementById('cr-formula-container').classList.add('hidden')" class="absolute top-3.5 right-4 text-slate-400 hover:text-slate-800 font-bold cursor-pointer text-sm">✕</button>
             <div class="font-bold text-amber-900 mb-1">Лингвистический закон восприятия (А. П. Журавлёв):</div>
             <div class="text-slate-700 leading-relaxed">${desc}</div>
           </div>
@@ -1449,156 +1560,241 @@
       isValidCandidate(item) {
         if (!item || !item.name) return false;
         const raw = String(item.name).trim();
-        if (!/^[А-ЯЁа-яё]{4,8}$/.test(raw)) return false;
+        if (!/^[А-ЯЁа-яё]{3,10}$/.test(raw)) return false;
         const clean = letters(raw);
         if (hasHeavyConsonantCluster(clean)) return false;
         if (BUREAUCRATIC_PATTERNS.some(rx => rx.test(clean))) return false;
         const vCount = clean.split('').filter(ch => VOWELS_RU.has(ch)).length;
-        if (vCount < 2) return false;
-        return true;
+        return vCount >= 1;
       }
 
-      // Умный тематический резерв (работает даже при отсутствии сети, подстраиваясь под сферу запроса)
+      synthesizeCustomNeologisms(pos, count = 4) {
+        const p = norm(pos);
+        const isSoft = /(мягк|тепл|уют|забот|дет|нежн|приют|животн|женск|красот|бьют|цвет)/.test(p);
+        const isClean = /(чист|свеж|легк|эко|клининг|свет|эстет)/.test(p);
+        const softBases = ['Мир', 'Лад', 'Вел', 'Сон', 'Неж', 'Аур', 'Эли', 'Сам', 'Лук', 'Ами', 'Лир', 'Мел'];
+        const cleanBases = ['Свеж', 'Клин', 'Бел', 'Вит', 'Аква', 'Бриз', 'Сил', 'Лин', 'Рос', 'Эйр', 'Вис', 'Свет'];
+        const strongBases = ['Норд', 'Вект', 'Арк', 'Форт', 'Тект', 'Акс', 'Гран', 'Корт', 'Валт', 'Стар', 'Рейт', 'Домин'];
+        const softEnds = ['ана', 'ара', 'ида', 'ея', 'ора', 'ина', 'ель'];
+        const cleanEnds = ['ара', 'иса', 'ета', 'ина', 'ель', 'ия', 'ора'];
+        const strongEnds = ['ис', 'он', 'ум', 'акс', 'ор', 'ар', 'ос'];
+        const bases = isSoft ? softBases : (isClean ? cleanBases : strongBases);
+        const ends = isSoft ? softEnds : (isClean ? cleanEnds : strongEnds);
+        const generated = [];
+        for (const b of bases) {
+          for (const e of ends) {
+            const word = b + e;
+            const c = letters(word);
+            if (c.length >= 4 && c.length <= 7 && !this.shownNamesHistory.has(c) && this.isValidCandidate({ name: word })) {
+              generated.push({
+                name: word,
+                type: 'neologism',
+                slogan: isClean ? 'Новый стандарт чистоты и порядка' : (isSoft ? 'Забота и внимание в каждой детали' : 'Точность и надёжность решений'),
+                expectation: isClean ? 'Свежесть и лёгкость' : (isSoft ? 'Тепло и доверие' : 'Уверенность и статус')
+              });
+            }
+            if (generated.length >= count * 3) break;
+          }
+          if (generated.length >= count * 3) break;
+        }
+        return generated.sort(() => Math.random() - 0.5).slice(0, count);
+      }
+
       getFallbackItems(kw, ind, pos, mktu) {
         const t = `${kw} ${ind} ${pos} ${mktu}`.toLowerCase();
-        const topicShort = (ind || kw || 'вашего проекта').trim();
-
-        if (/(строит|кран|вышк|подъем|монтаж|металл|архитект|ремонт|37)/.test(t)) {
+        if (/(клининг|уборк|чистот|химчист|мойк|дезинфек)/.test(t)) {
           return [
-            { name: "Атлант", type: "metaphor", slogan: "Опора грандиозных строек", expectation: "Колоссальная надёжность" },
-            { name: "Зенит", type: "metaphor", slogan: "Точный подъём на высоту", expectation: "Безопасность и масштаб" },
-            { name: "Ярус", type: "metaphor", slogan: "Уверенный шаг к новой высоте", expectation: "Надёжная фиксация" },
-            { name: "Гранит", type: "metaphor", slogan: "Прочность в каждой детали", expectation: "Долговечность и сила" },
-            { name: "Нордис", type: "neologism", slogan: "Стойкость в любых условиях", expectation: "Промышленный стандарт" },
-            { name: "Вектум", type: "neologism", slogan: "Точная траектория работ", expectation: "Абсолютный контроль" },
-            { name: "Аркон", type: "neologism", slogan: "Геометрия прочных решений", expectation: "Инженерная точность" },
-            { name: "Монолит", type: "neologism", slogan: "Фундамент на десятилетия", expectation: "Устойчивость и мощь" }
+            { name: "Блик", type: "metaphor", slogan: "Безупречная чистота пространства", expectation: "Свежесть и блеск" },
+            { name: "Роса", type: "metaphor", slogan: "Естественная свежесть в каждом доме", expectation: "Лёгкость и чистота" },
+            { name: "Луч", type: "metaphor", slogan: "Светлый порядок без лишних забот", expectation: "Ясность и скорость" },
+            { name: "Кристалл", type: "metaphor", slogan: "Прозрачный стандарт чистоты", expectation: "Безупречный результат" },
+            { name: "Ладонь", type: "metaphor", slogan: "Бережная забота о вашем доме", expectation: "Аккуратность и доверие" },
+            { name: "Белизна", type: "metaphor", slogan: "Эталон свежести и порядка", expectation: "Стерильная чистота" },
+            { name: "Клинара", type: "neologism", slogan: "Современная культура чистоты", expectation: "Точность и свежесть" },
+            { name: "Верида", type: "neologism", slogan: "Надёжный сервис для вашего дома", expectation: "Спокойствие и доверие" },
+            { name: "Свежана", type: "neologism", slogan: "Лёгкое дыхание чистого дома", expectation: "Уют и комфорт" },
+            { name: "Аквара", type: "neologism", slogan: "Глубокая чистота без следов", expectation: "Свежесть и забота" }
           ];
         }
         if (/(стомат|зуб|улыбк|клиник|медиц|здоров|44)/.test(t)) {
           return [
             { name: "Блик", type: "metaphor", slogan: "Безупречное сияние улыбки", expectation: "Эстетика и совершенство" },
-            { name: "Светло", type: "metaphor", slogan: "Уверенность в каждом взгляде", expectation: "Лёгкость и открытость" },
+            { name: "Жемчуг", type: "metaphor", slogan: "Природная белизна и чистота", expectation: "Деликатный уход" },
             { name: "Фарфор", type: "metaphor", slogan: "Идеальная точность деталей", expectation: "Премиальное качество" },
-            { name: "Ясно", type: "metaphor", slogan: "Прозрачные стандарты заботы", expectation: "Чистота и комфорт" },
+            { name: "Луч", type: "metaphor", slogan: "Светлый взгляд на заботу", expectation: "Лёгкость и открытость" },
+            { name: "Кристалл", type: "metaphor", slogan: "Прозрачные стандарты лечения", expectation: "Чистота и комфорт" },
             { name: "Верида", type: "neologism", slogan: "Медицина искреннего доверия", expectation: "Абсолютная безопасность" },
             { name: "Леома", type: "neologism", slogan: "Современная культура здоровья", expectation: "Мягкий комфорт" },
-            { name: "Селина", type: "neologism", slogan: "Бережная забота каждый день", expectation: "Спокойствие и уют" },
-            { name: "Авеста", type: "neologism", slogan: "Естественная гармония заботы", expectation: "Высокая экспертиза" }
+            { name: "Элира", type: "neologism", slogan: "Бережная эстетика улыбки", expectation: "Спокойствие и уют" },
+            { name: "Мирана", type: "neologism", slogan: "Гармония заботы без боли", expectation: "Высокая экспертиза" },
+            { name: "Санара", type: "neologism", slogan: "Здоровье в надёжных руках", expectation: "Доверие и покой" }
           ];
         }
-        if (/(приют|животн|собак|кошк|питом|зоо|ветерин)/.test(t)) {
+        if (/(строит|кран|вышк|подъем|монтаж|металл|архитект|37)/.test(t)) {
           return [
-            { name: "Ладонь", type: "metaphor", slogan: "Тепло и защита для каждого хвоста", expectation: "Забота и безопасность" },
-            { name: "Кров", type: "metaphor", slogan: "Надёжный дом и верные руки", expectation: "Защита и уют" },
-            { name: "Причал", type: "metaphor", slogan: "Гавань спасения и добрых рук", expectation: "Спасение и доверие" },
-            { name: "Верность", type: "metaphor", slogan: "Там, где каждый обретает семью", expectation: "Преданность и тепло" },
-            { name: "Мирана", type: "neologism", slogan: "Бережная забота о питомцах", expectation: "Спокойствие и добро" },
-            { name: "Амигос", type: "neologism", slogan: "Друзья, которые всегда рядом", expectation: "Открытость и участие" },
-            { name: "Ласкара", type: "neologism", slogan: "Светлый дом для четвероногих", expectation: "Нежность и уход" },
-            { name: "Верида", type: "neologism", slogan: "Искренняя помощь без границ", expectation: "Доверие и участие" }
+            { name: "Атлант", type: "metaphor", slogan: "Опора грандиозных строек", expectation: "Колоссальная надёжность" },
+            { name: "Зенит", type: "metaphor", slogan: "Точный подъём на высоту", expectation: "Безопасность и масштаб" },
+            { name: "Ярус", type: "metaphor", slogan: "Уверенный шаг к новой высоте", expectation: "Надёжная фиксация" },
+            { name: "Гранит", type: "metaphor", slogan: "Прочность в каждой детали", expectation: "Долговечность и сила" },
+            { name: "Монолит", type: "metaphor", slogan: "Фундамент на десятилетия", expectation: "Устойчивость и мощь" },
+            { name: "Рубеж", type: "metaphor", slogan: "Надёжный контур объекта", expectation: "Твёрдость и защита" },
+            { name: "Нордис", type: "neologism", slogan: "Стойкость в любых условиях", expectation: "Промышленный стандарт" },
+            { name: "Вектум", type: "neologism", slogan: "Точная траектория работ", expectation: "Абсолютный контроль" },
+            { name: "Аркон", type: "neologism", slogan: "Геометрия прочных решений", expectation: "Инженерная точность" },
+            { name: "Тектон", type: "neologism", slogan: "Инженерная мощь конструкции", expectation: "Фундаментальность" }
           ];
         }
-        if (/(кофе|еда|кафе|пекар|вкус|выпеч|чай|сыр|кондитер|43)/.test(t)) {
+        if (/(кофе|еда|кафе|пекар|вкус|выпеч|чай|сыр|кондитер|ресторан|43)/.test(t)) {
           return [
             { name: "Жернов", type: "metaphor", slogan: "Ремесло честного вкуса", expectation: "Традиция и глубина" },
             { name: "Очаг", type: "metaphor", slogan: "Место тёплых встреч в городе", expectation: "Уют и гостеприимство" },
             { name: "Зерно", type: "metaphor", slogan: "Суть настоящего ремесла", expectation: "Натуральность и качество" },
             { name: "Корица", type: "metaphor", slogan: "Тёплый аромат вашего утра", expectation: "Домашний комфорт" },
+            { name: "Колос", type: "metaphor", slogan: "Свежая выпечка с душой", expectation: "Натуральный вкус" },
             { name: "Мелиса", type: "neologism", slogan: "Мягкий ритм городского дня", expectation: "Спокойствие и тепло" },
             { name: "Арома", type: "neologism", slogan: "Искусство утреннего ритуала", expectation: "Бодрость и эстетика" },
             { name: "Бриоша", type: "neologism", slogan: "Свежая выпечка с любовью", expectation: "Нежность и вкус" },
-            { name: "Крема", type: "neologism", slogan: "Идеальный баланс вкуса", expectation: "Премиальное качество" }
+            { name: "Крема", type: "neologism", slogan: "Идеальный баланс вкуса", expectation: "Премиальное качество" },
+            { name: "Ванила", type: "neologism", slogan: "Тёплая атмосфера каждого дня", expectation: "Мягкий уют" }
           ];
         }
-        if (/(соц|волонтер|помощ|благотвор|молодеж|обществен|город|просвет|дет|сад|школ|41|45)/.test(t)) {
+        if (/(соц|волонтер|помощ|благотвор|молодеж|обществен|город|просвет|41)/.test(t)) {
           return [
             { name: "Причал", type: "metaphor", slogan: "Надёжная гавань поддержки", expectation: "Забота, защита и участие" },
             { name: "Исток", type: "metaphor", slogan: "Начало добрых перемен", expectation: "Искренность и энергия" },
             { name: "Маяк", type: "metaphor", slogan: "Ориентир там, где нужна помощь", expectation: "Спасение и доверие" },
             { name: "Росток", type: "metaphor", slogan: "Поддержка новых инициатив", expectation: "Рост и будущее" },
+            { name: "Ладонь", type: "metaphor", slogan: "Рука помощи в нужный час", expectation: "Тепло и поддержка" },
             { name: "Мирана", type: "neologism", slogan: "Культура бережного диалога", expectation: "Тепло и уважение" },
             { name: "Солара", type: "neologism", slogan: "Энергия добрых дел", expectation: "Свет и вовлечённость" },
             { name: "Ладора", type: "neologism", slogan: "Пространство участия и заботы", expectation: "Дружелюбие и мир" },
-            { name: "Верида", type: "neologism", slogan: "Открытое сердце проекта", expectation: "Честность и доверие" }
+            { name: "Верида", type: "neologism", slogan: "Открытое сердце проекта", expectation: "Честность и доверие" },
+            { name: "Элира", type: "neologism", slogan: "Вдохновение для общих дел", expectation: "Свет и гармония" }
           ];
         }
-        if (/(юрид|право|адвокат|суд|закон)/.test(t)) {
+        if (/(финтех|банк|инвест|капитал|кредит|деньг|платеж|36|42|it|софт|код)/.test(t)) {
           return [
-            { name: "Щит", type: "metaphor", slogan: "Надёжная защита ваших интересов", expectation: "Безопасность и опора" },
-            { name: "Кодекс", type: "metaphor", slogan: "Точность каждого правового шага", expectation: "Порядок и авторитет" },
-            { name: "Рубеж", type: "metaphor", slogan: "Уверенная позиция в любом споре", expectation: "Твёрдость и защита" },
-            { name: "Опора", type: "metaphor", slogan: "Правовая ясность в сложных делах", expectation: "Стабильность и доверие" },
-            { name: "Юриста", type: "neologism", slogan: "Современная культура права", expectation: "Экспертиза и чёткость" },
-            { name: "Аксис", type: "neologism", slogan: "Ось взвешенных решений", expectation: "Безупречная логика" },
-            { name: "Легатум", type: "neologism", slogan: "Сила аргументов и закона", expectation: "Статус и надёжность" },
-            { name: "Верида", type: "neologism", slogan: "Честная правовая позиция", expectation: "Открытость и доверие" }
+            { name: "Квант", type: "metaphor", slogan: "Мгновенная точность операций", expectation: "Скорость и технологии" },
+            { name: "Точка", type: "metaphor", slogan: "Ясные решения без лишних слов", expectation: "Простота и контроль" },
+            { name: "Сфера", type: "metaphor", slogan: "Цельная экосистема для бизнеса", expectation: "Масштаб и защита" },
+            { name: "Ядро", type: "metaphor", slogan: "Надёжная архитектура данных", expectation: "Устойчивость и сила" },
+            { name: "Грань", type: "metaphor", slogan: "Выверенная точность алгоритмов", expectation: "Порядок и логика" },
+            { name: "Аксис", type: "neologism", slogan: "Ось устойчивых цифровых решений", expectation: "Безупречный расчёт" },
+            { name: "Вектум", type: "neologism", slogan: "Уверенное движение капитала", expectation: "Надёжность и рост" },
+            { name: "Кредис", type: "neologism", slogan: "Прозрачные стандарты доверия", expectation: "Честность и статус" },
+            { name: "Логика", type: "metaphor", slogan: "Разумный подход к управлению", expectation: "Ясность и порядок" },
+            { name: "Новара", type: "neologism", slogan: "Новое поколение цифровых сервисов", expectation: "Современность" }
           ];
         }
-        if (/(логист|транспорт|доставк|груз|перевоз|тракт|39)/.test(t)) {
-          return [
-            { name: "Тракт", type: "metaphor", slogan: "Прямой путь к вашей цели", expectation: "Сила, масштаб и надёжность" },
-            { name: "Компас", type: "metaphor", slogan: "Точный курс в любой точке", expectation: "Контроль и пунктуальность" },
-            { name: "Стрела", type: "metaphor", slogan: "Скорость без лишних преград", expectation: "Быстрая доставка" },
-            { name: "Пристань", type: "metaphor", slogan: "Груз точно в срок и в сохранности", expectation: "Безопасность маршрута" },
-            { name: "Нордис", type: "neologism", slogan: "Уверенная логистика по стране", expectation: "Деловая твёрдость" },
-            { name: "Вектум", type: "neologism", slogan: "Выверенная геометрия пути", expectation: "Точность расчётов" },
-            { name: "Каргос", type: "neologism", slogan: "Надёжный ритм поставок", expectation: "Стабильность партнёра" },
-            { name: "Транзит", type: "metaphor", slogan: "Связываем города и бизнес", expectation: "Масштаб сети" }
-          ];
-        }
+        const customNeologisms = this.synthesizeCustomNeologisms(pos, 5);
         return [
-          { name: "Точка", type: "metaphor", slogan: `Чёткое решение для ${topicShort}`, expectation: "Ясность и скорость" },
-          { name: "Опора", type: "metaphor", slogan: `Надёжная основа для ${topicShort}`, expectation: "Уверенность и доверие" },
-          { name: "Вектор", type: "metaphor", slogan: "Точное направление развития", expectation: "Уверенное движение" },
+          { name: "Точка", type: "metaphor", slogan: "Чёткое решение вашей задачи", expectation: "Ясность и скорость" },
+          { name: "Опора", type: "metaphor", slogan: "Надёжная основа для развития", expectation: "Уверенность и доверие" },
+          { name: "Вектор", type: "metaphor", slogan: "Точное направление движения", expectation: "Уверенный результат" },
           { name: "Маяк", type: "metaphor", slogan: "Верный ориентир в своей сфере", expectation: "Открытость и ясность" },
-          { name: "Аксис", type: "neologism", slogan: "Ось устойчивых решений", expectation: "Безупречный порядок" },
-          { name: "Верида", type: "neologism", slogan: "Стандарты проверенного качества", expectation: "Высокое доверие" },
-          { name: "Новара", type: "neologism", slogan: "Свежий взгляд на задачи", expectation: "Современный подход" },
-          { name: "Вектум", type: "neologism", slogan: "Уверенное движение вперёд", expectation: "Надёжный результат" }
+          { name: "Ключ", type: "metaphor", slogan: "Точный подход к сложной задаче", expectation: "Умное решение" },
+          ...customNeologisms
         ];
       }
 
       async callProxyApiWithFallback(promptSystem, userPrompt) {
         const apiKey = getApiKey();
-        for (const modelName of AI_MODEL_CHAIN) {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 14000);
-          try {
-            const res = await fetch(PROXYAPI_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                model: modelName,
-                temperature: 0.55,
-                response_format: { type: "json_object" },
-                messages: [
-                  { role: "system", content: promptSystem },
-                  { role: "user", content: userPrompt }
-                ]
-              }),
-              signal: controller.signal
-            });
-            clearTimeout(timer);
+        if (!apiKey) return { items: [], error: 'Не задан API-ключ' };
+        let lastError = 'Нет ответа от шлюза';
 
-            if (!res.ok) continue;
-            const data = await res.json();
-            const rawContent = data?.choices?.[0]?.message?.content || '';
-            const cleanedJson = rawContent.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-            const parsed = JSON.parse(cleanedJson);
-            const rawItems = Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.names) ? parsed.names : []);
-            const validAiItems = rawItems.filter(it => this.isValidCandidate(it));
-            if (validAiItems.length >= 4) {
-              return { items: validAiItems, model: modelName };
+        for (const ep of AI_ENDPOINTS) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 18000);
+          try {
+            let res;
+            if (ep.type === 'gemini') {
+              res = await fetch(ep.url, {
+                method: 'POST',
+                headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: promptSystem }] },
+                  contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                  generationConfig: { temperature: 0.75, thinkingConfig: { thinkingLevel: "low" } }
+                }),
+                signal: controller.signal
+              });
+            } else {
+              res = await fetch(ep.url, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  model: ep.model,
+                  temperature: 0.75,
+                  ...ep.extra,
+                  messages: [{ role: "system", content: promptSystem }, { role: "user", content: userPrompt }]
+                }),
+                signal: controller.signal
+              });
             }
+            clearTimeout(timer);
+            if (!res.ok) {
+              const errBody = await res.json().catch(() => ({}));
+              lastError = `${errBody?.error?.message || `HTTP ${res.status}`} (${ep.model})`;
+              continue;
+            }
+            const data = await res.json();
+            const rawContent = ep.type === 'gemini'
+              ? (data?.candidates?.[0]?.content?.parts?.[0]?.text || '')
+              : (data?.choices?.[0]?.message?.content || '');
+            const cleanedJson = rawContent.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+            const jsonMatch = cleanedJson.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+            if (!jsonMatch) { lastError = `Неверный формат ответа (${ep.model})`; continue; }
+            const parsed = JSON.parse(jsonMatch[0]);
+            const rawItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.names) ? parsed.names : []));
+            const validAiItems = rawItems.filter(it => this.isValidCandidate(it));
+            if (validAiItems.length >= 1) return { items: validAiItems, model: ep.model };
+            lastError = `Слова не прошли фильтр (${ep.model})`;
           } catch (err) {
             clearTimeout(timer);
+            lastError = err.name === 'AbortError' ? `Таймаут (${ep.model})` : (err.message || 'Ошибка сети');
           }
         }
-        return null;
+        return { items: [], error: lastError };
+      }
+
+      async testApiConnection() {
+        const statusLine = document.getElementById('api-status-line');
+        statusLine.classList.remove('hidden');
+        statusLine.className = 'mt-2 text-[11px] font-mono text-amber-300';
+        statusLine.textContent = 'Проверяем соединение с Gemini 3.8 Flash...';
+        const apiKey = getApiKey();
+        if (!apiKey) {
+          statusLine.className = 'mt-2 text-[11px] font-mono text-rose-400';
+          statusLine.textContent = 'Поле ключа пустое. Вставьте ключ sk-... и нажмите «Сохранить».';
+          return;
+        }
+        let lastErr = '';
+        for (const ep of AI_ENDPOINTS) {
+          try {
+            const res = ep.type === 'gemini'
+              ? await fetch(ep.url, {
+                  method: 'POST',
+                  headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Ответь одним словом: ОК" }] }], generationConfig: { maxOutputTokens: 120, thinkingConfig: { thinkingLevel: "low" } } })
+                })
+              : await fetch(ep.url, {
+                  method: 'POST',
+                  headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ model: ep.model, max_tokens: 120, ...ep.extra, messages: [{ role: "user", content: "Ответь одним словом: ОК" }] })
+                });
+            if (res.ok) {
+              statusLine.className = 'mt-2 text-[11px] font-mono text-emerald-400';
+              statusLine.textContent = `Связь активна! Рабочая модель: ${ep.model}`;
+              return;
+            }
+            const errData = await res.json().catch(() => ({}));
+            lastErr = `${ep.model}: ${errData?.error?.message || `HTTP ${res.status}`}`;
+          } catch (e) {
+            lastErr = `Ошибка сети: ${e.message}`;
+          }
+        }
+        statusLine.className = 'mt-2 text-[11px] font-mono text-rose-400';
+        statusLine.textContent = `Нет ответа от AI (${lastErr})`;
       }
 
       async handleGen() {
@@ -1606,103 +1802,96 @@
         const indInput = document.getElementById('cr-industry').value.trim();
         if (!kw && !indInput) return this.showToast('Введите суть или сферу проекта');
 
+        const ind = indInput || kw;
+        const coreEssence = kw || indInput;
+        const pos = document.getElementById('cr-positioning').value.trim() || 'Надёжный, понятный и современный';
+        const mktu = document.getElementById('cr-mktu').value;
+        const mktuLabel = mktu === 'auto' ? 'Определить по отрасли' : `Класс ${mktu} МКТУ`;
+
+        const briefKey = `${norm(coreEssence)}|${norm(ind)}|${mktu}`;
+        if (briefKey !== this.lastBriefKey) {
+          this.shownNamesHistory.clear();
+          this.lastBriefKey = briefKey;
+        }
+
         const btn = document.getElementById('cr-submit-btn');
         btn.disabled = true;
         btn.querySelector('span').textContent = 'Синтезируем 8 имен...';
         const cont = document.getElementById('cr-result-container');
         cont.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${[1,2,3,4,5,6,7,8].map(()=>`<div class="h-52 bg-slate-100 rounded-2xl shimmer-wave"></div>`).join('')}</div>`;
 
-        const ind = indInput || 'Проект';
-        const coreEssence = kw || indInput;
-        const pos = document.getElementById('cr-positioning').value.trim() || 'Надёжный, понятный и современный';
-        const mktu = document.getElementById('cr-mktu').value;
-        const mktuLabel = mktu === 'auto' ? 'Определить по отрасли' : `Класс ${mktu} МКТУ`;
+        const excludedList = [...this.shownNamesHistory].slice(-24).join(', ');
+        const excludeInstruction = excludedList ? `\n6. ИСКЛЮЧИ уже показанные слова: [${excludedList}].` : '';
 
-        const promptSystem = `Ты — ведущий эксперт по русскому неймингу, фоносемантике А. П. Журавлёва и охраноспособности товарных знаков по ст. 1483 ГК РФ.
-Твоя главная задача — строго по запросу пользователя подобрать ровно 8 сильных русских названий, идеально попадающих в тематику, аудиторию и задачу проекта:
-- Ровно 4 образные русские метафоры (type: "metaphor" — реальные общеупотребительные русские существительные в переносном значении, создающие яркий образ для данной сферы, например: «Точка», «Причал», «Исток», «Тракт», «Маяк», «Опора», «Жернов», «Ладонь»);
-- Ровно 4 благозвучных авторских неологизма (type: "neologism" — выдуманные, но легко читаемые и естественно звучащие по-русски слова без описательных корней, например: «Верида», «Аксис», «Нордис», «Мирана»).
+        const promptSystem = `Ты — эксперт по русскому неймингу, фоносемантике А. П. Журавлёва, закону памяти Дж. Миллера, ФЗ № 53-ФЗ и ст. 1483 ГК РФ.
+Подбери ровно 8 сильных русских названий по запросу:
+- 4 образные русские метафоры (type: "metaphor" — существительные в именительном падеже ед. числа, например: «Блик», «Роса», «Атлант», «Причал»);
+- 4 благозвучных авторских неологизма (type: "neologism", например: «Верида», «Клинара», «Аксис», «Нордис»).
+Правила: длина 3–8 букв, одно слово на чистой кириллице, без канцелярита и англицизмов. У каждого слова свой слоган (3–5 слов) и phoneticNote.${excludeInstruction}
+Верни ТОЛЬКО JSON: {"items":[{"name":"Слово","type":"metaphor","slogan":"Слоган","expectation":"Ассоциация","phoneticNote":"Разбор звука"}]}`;
 
-ЖЁСТКИЕ ПРАВИЛА ДЛЯ ВСЕХ 8 СЛОВ:
-1. Длина строго от 4 до 7 букв, одно слово на кириллице без дефисов и пробелов (закон объёма памяти Дж. Миллера 7±2).
-2. Никакой белиберды и случайного набора букв: запрещены стыки из 3 и более согласных подряд (например, «стрк», «вздн»), слово должно легко произноситься вслух с первого раза.
-3. Запрещены прямые описательные слова, англицизмы и канцелярские штампы («сервис», «групп», «плюс», «центр», «лаб», «софт», «строй», «мед», «снаб», «фонд»), которые получают отказ по ст. 1483 ГК РФ.
-4. Учитывай фоносемантику Журавлёва: для бизнеса, финансов, логистики и строительства подбирай слова с твёрдыми согласными ([т], [р], [к], [п], [г] — сила, надёжность); для социальных, детских, медицинских и тёплых проектов — с мягкими и сонорными ([л], [м], [н’], [ч’], [в] — забота, доверие).
-5. Слоган (3–5 слов) и фонетическое пояснение (phoneticNote, 1 короткое предложение) должны быть уникальными для каждого слова и напрямую относиться к сфере пользователя.
+        const userPrompt = `Отрасль: "${ind}", МКТУ: "${mktuLabel}", Суть: "${coreEssence}", Впечатление: "${pos}".`;
 
-Верни ответ СТРОГО в формате валидного JSON:
-{
-  "items": [
-    {
-      "name": "Слово",
-      "type": "metaphor",
-      "slogan": "Тематический слоган из 3-5 слов",
-      "expectation": "Первое впечатление (2-3 слова)",
-      "phoneticNote": "Краткое пояснение звучания слова по Журавлёву для этой сферы"
-    }
-  ]
-}`;
-
-        const userPrompt = `Бриф проекта:
-- Чем занимается проект / отрасль: "${ind}"
-- Категория Роспатента (МКТУ): "${mktuLabel}"
-- Главная суть и польза: "${coreEssence}"
-- Желаемое впечатление: "${pos}"
-Подбери 8 точных, тематически попадающих названий: 4 метафоры (type="metaphor") и 4 неологизма (type="neologism").`;
-
-        let sourceLabel = 'AI-синтез: Gemini Flash';
+        let sourceLabel = 'AI-синтез: Gemini 3.8 Flash';
+        let sourceHint = '';
         let finalItems = [];
 
         try {
           const aiResult = await this.callProxyApiWithFallback(promptSystem, userPrompt);
           const fallbackPool = this.getFallbackItems(coreEssence, ind, pos, mktu);
+          const freshFallback = fallbackPool.filter(fb => !this.shownNamesHistory.has(letters(fb.name)));
+          const usableFallback = freshFallback.length >= 4 ? freshFallback : fallbackPool;
 
-          if (aiResult && aiResult.items.length > 0) {
+          if (aiResult && aiResult.items && aiResult.items.length > 0) {
             sourceLabel = `AI-синтез: ${aiResult.model.replace('google/', '')}`;
-            const usedClean = new Set(aiResult.items.map(it => letters(it.name)));
-            finalItems = [...aiResult.items];
-
-            for (const fb of fallbackPool) {
+            const usedClean = new Set();
+            for (const it of aiResult.items) {
+              const c = letters(it.name);
+              if (!usedClean.has(c)) { finalItems.push(it); usedClean.add(c); }
+            }
+            for (const fb of usableFallback) {
               if (finalItems.length >= 8) break;
-              if (!usedClean.has(letters(fb.name))) {
-                finalItems.push(fb);
-                usedClean.add(letters(fb.name));
-              }
+              const c = letters(fb.name);
+              if (!usedClean.has(c)) { finalItems.push(fb); usedClean.add(c); }
             }
           } else {
             sourceLabel = 'Тематический алгоритм «КЛЮЧ»';
-            finalItems = fallbackPool;
+            sourceHint = aiResult?.error ? `AI резерв: ${aiResult.error}` : '';
+            finalItems = usableFallback.slice(0, 8);
           }
         } catch (e) {
           sourceLabel = 'Тематический алгоритм «КЛЮЧ»';
-          finalItems = this.getFallbackItems(coreEssence, ind, pos, mktu);
+          sourceHint = e.message || '';
+          finalItems = this.getFallbackItems(coreEssence, ind, pos, mktu).slice(0, 8);
         } finally {
           btn.disabled = false;
-          btn.querySelector('span').textContent = 'Сгенерировать 8 названий';
+          btn.removeAttribute('disabled');
+          btn.querySelector('span').textContent = 'Сгенерировать ещё 8';
+          document.getElementById('cr-reset-history-btn').classList.remove('hidden');
         }
 
-        this.renderResults(finalItems.slice(0, 8), ind, mktu, sourceLabel);
+        finalItems.slice(0, 8).forEach(it => this.shownNamesHistory.add(letters(it.name)));
+        this.renderResults(finalItems.slice(0, 8), ind, mktu, sourceLabel, sourceHint);
       }
 
-      renderResults(items, ind, mktu, sourceLabel) {
+      renderResults(items, ind, mktu, sourceLabel, sourceHint = '') {
         const cont = document.getElementById('cr-result-container');
         const candidates = items.map(it => NamingScorer.score(it.name || it, { ...it, industry: ind, manualMktu: mktu }));
-
-        // Сортируем: сначала 4 метафоры (по убыванию балла), затем 4 неологизма (по убыванию балла)
         const metaphors = candidates.filter(c => c.type === 'metaphor').sort((a, b) => b.totalIndex - a.totalIndex);
         const neologisms = candidates.filter(c => c.type !== 'metaphor').sort((a, b) => b.totalIndex - a.totalIndex);
         const ordered = [...metaphors, ...neologisms];
         this.currentCandidates = ordered;
 
         const isAi = sourceLabel.startsWith('AI-синтез');
-        const badgeStyle = isAi
-          ? 'text-emerald-800 bg-emerald-50 border-emerald-200'
-          : 'text-amber-800 bg-amber-100 border-amber-200';
+        const badgeStyle = isAi ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-amber-800 bg-amber-100 border-amber-200';
 
         cont.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-800">8 вариантов: Метафоры и Неологизмы</span>
-            <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeStyle}">${escapeHtml(sourceLabel)}</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${sourceHint ? `<button type="button" onclick="document.getElementById('api-settings-panel').classList.remove('hidden');" class="text-[11px] font-mono text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-full cursor-pointer">${escapeHtml(sourceHint)}</button>` : ''}
+              <span class="text-xs font-bold px-3 py-1 rounded-full border ${badgeStyle}">${escapeHtml(sourceLabel)}</span>
+            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${ordered.map((c, i) => this.renderCard(c, i, 'gen')).join('')}</div>
         `;
@@ -1713,66 +1902,56 @@
       renderCard(c, idx, listType = 'gen') {
         const isFav = this.favorites.some(x => x.name === c.name);
         const cardId = `c_${listType}_${idx}_${c.clean}`;
-
         return `
           <div class="app-card p-4 sm:p-5 flex flex-col justify-between h-full bg-white">
             <div>
               <div class="flex items-start justify-between mb-1">
                 <div>
-                  <span class="text-xl font-black text-slate-900 tracking-tight block">${escapeHtml(c.name)}</span>
-                  <span class="text-[11px] text-slate-400 font-mono font-medium">${escapeHtml(c.translitStr.toLowerCase())}.ru</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xl font-black text-slate-900 tracking-tight">${escapeHtml(c.name)}</span>
+                    <button type="button" data-speak-word="${escapeHtml(c.name)}" class="btn-speak w-6 h-6 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-800 flex items-center justify-center transition cursor-pointer" title="Послушать произношение">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                    <span class="text-[11px] text-slate-400 font-mono font-medium">${escapeHtml(c.domainName)}</span>
+                    <span data-probe-domain="${escapeHtml(c.domainName)}" class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-400">...</span>
+                  </div>
                 </div>
                 <div class="flex items-center gap-1">
-                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">
-                    ${c.totalIndex}
-                  </span>
-                  <button data-list="${listType}" data-idx="${idx}" class="btn-fav p-1 text-base ${isFav ? 'text-amber-500' : 'text-slate-300 hover:text-amber-500'} transition cursor-pointer" title="В шорт-лист">
-                    ★
-                  </button>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">${c.totalIndex}</span>
+                  <button type="button" data-list="${listType}" data-idx="${idx}" class="btn-fav p-1 text-base ${isFav ? 'text-amber-500' : 'text-slate-300 hover:text-amber-500'} transition cursor-pointer" title="В шорт-лист">★</button>
                 </div>
               </div>
-
-              <div class="mb-2">
-                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md border ${c.patentPurity.badge}">
-                  ${c.patentPurity.label}
-                </span>
+              <div class="mb-2 flex flex-wrap gap-1">
+                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md border ${c.patentPurity.badge}">${c.patentPurity.label}</span>
               </div>
-
               ${c.slogan ? `<div class="my-1.5 text-xs font-bold text-amber-800">«${escapeHtml(c.slogan)}»</div>` : ''}
-
               <div class="my-2 p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs">
                 <div class="font-bold text-slate-800 text-[11px] mb-0.5">${c.humanSound.summary}</div>
-                <div class="text-slate-500 text-[11px]">Ожидание: <span class="font-semibold text-slate-800">${escapeHtml(c.expectation)}</span></div>
+                <div class="text-slate-500 text-[11px]">Ассоциация: <span class="font-semibold text-slate-800">${escapeHtml(c.expectation)}</span></div>
               </div>
             </div>
-
             <div class="space-y-1.5 mt-2 pt-2 border-t border-slate-100">
-              <button onclick="document.getElementById('brk_${cardId}').classList.toggle('show')" class="w-full py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-[11px] font-bold transition flex items-center justify-between px-3 cursor-pointer">
+              <button type="button" onclick="document.getElementById('brk_${cardId}').classList.toggle('show')" class="w-full py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-[11px] font-bold transition flex items-center justify-between px-3 cursor-pointer">
                 <span>Как звучит для людей</span>
                 <span class="text-amber-700 font-bold">▾</span>
               </button>
-
               <div id="brk_${cardId}" class="breakdown-box p-3 bg-amber-50/60 border border-amber-100 rounded-xl text-xs space-y-1 text-slate-700">
                 <div class="font-bold text-amber-950 border-b border-amber-200/60 pb-1 text-[10px] uppercase tracking-wider">Анализ звучания:</div>
-                <ul class="space-y-1 text-[11px]">
-                  ${c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('')}
-                </ul>
+                <ul class="space-y-1 text-[11px]">${c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('')}</ul>
               </div>
-
-              <button data-list="${listType}" data-idx="${idx}" class="btn-passport w-full py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-bold transition border border-amber-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
+              <button type="button" data-list="${listType}" data-idx="${idx}" class="btn-passport w-full py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-bold transition border border-amber-200 flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs">
                 <span>Паспорт бренда</span>
               </button>
-
-              <div class="grid grid-cols-3 gap-1 pt-0.5">
-                <button data-list="${listType}" data-idx="${idx}" class="btn-mockup py-1 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 flex items-center justify-center cursor-pointer">
-                  Примерка
-                </button>
-                <button data-compare-name="${escapeHtml(c.name)}" class="btn-to-compare py-1 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 text-center cursor-pointer">
-                  Сравнить
-                </button>
-                <a href="${c.patentUrl}" target="_blank" rel="noopener" class="py-1 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 text-center">
-                  Реестр
-                </a>
+              <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                <button type="button" data-list="${listType}" data-idx="${idx}" class="btn-mockup py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 flex items-center justify-center cursor-pointer">Примерка</button>
+                <button type="button" data-compare-name="${escapeHtml(c.name)}" class="btn-to-compare py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 text-center cursor-pointer">Сравнить</button>
+                <a href="${c.patentUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(c.name)}" class="py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 text-center">Реестр ↗</a>
+                <a href="${c.domainUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(c.domainName)}" class="py-1.5 text-[11px] font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-lg transition border border-slate-200 text-center">Домен .RU ↗</a>
               </div>
             </div>
           </div>
@@ -1789,38 +1968,40 @@
       handleAnalyze() {
         const name = document.getElementById('an-name').value.trim();
         if (!name) return this.showToast('Введите слово для анализа');
-        
         const ind = document.getElementById('an-industry').value.trim();
         const c = NamingScorer.score(name, { industry: ind });
         this.lastAnalyzed = c;
         const cont = document.getElementById('an-result-container');
-        
         cont.innerHTML = `
           <div class="app-card p-6 sm:p-7 bg-white border border-slate-200 mb-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 mb-5 gap-3">
               <div>
                 <div class="flex items-center gap-2.5 flex-wrap">
                   <span class="text-2xl sm:text-3xl font-black text-slate-900">${escapeHtml(c.name)}</span>
+                  <button type="button" data-speak-word="${escapeHtml(c.name)}" class="btn-speak w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center transition cursor-pointer" title="Послушать">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                  </button>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${c.patentPurity.badge}">${c.patentPurity.label}</span>
+                  <span data-probe-domain="${escapeHtml(c.domainName)}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${escapeHtml(c.domainName)}</span>
                 </div>
                 <div class="text-xs text-amber-800 font-bold mt-1">${escapeHtml(c.mktuInfo.code)} — ${escapeHtml(c.mktuInfo.name)}</div>
-                <div class="text-[11px] text-slate-500">${escapeHtml(c.patentPurity.note)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(c.patentPurity.note)}</div>
+                <div class="text-[11px] font-semibold mt-1 ${c.law53Status.ok ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(c.law53Status.text)}</div>
               </div>
               <div class="text-left sm:text-right">
                 <div class="text-3xl sm:text-4xl font-black text-amber-600">${c.totalIndex}<span class="text-sm text-slate-400">/100</span></div>
                 <div class="text-[10px] font-bold text-emerald-700 uppercase mt-0.5">Индекс силы имени</div>
               </div>
             </div>
-            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                 <div class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1.5">Впечатление на слух</div>
                 <div class="font-bold text-slate-900 text-sm mb-2">${c.humanSound.summary}</div>
-                <ul class="space-y-1.5 text-xs text-slate-600">
-                  ${c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('')}
-                </ul>
+                <ul class="space-y-1.5 text-xs text-slate-600">${c.humanSound.bullets.map(b => `<li>• ${b}</li>`).join('')}</ul>
               </div>
-
               <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between">
                 <div>
                   <div class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">Рекомендованные цвета бренда</div>
@@ -1837,14 +2018,10 @@
                     `).join('')}
                   </div>
                 </div>
-
-                <div class="flex gap-2">
-                  <button data-list="analyze" data-idx="0" class="btn-passport flex-1 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-bold transition border border-amber-200 cursor-pointer">
-                    Паспорт бренда
-                  </button>
-                  <a href="${c.patentUrl}" target="_blank" rel="noopener" class="flex-1 block text-center py-2.5 bg-[#071518] hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition">
-                    В Роспатент
-                  </a>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-list="analyze" data-idx="0" class="btn-passport py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded-xl text-xs font-bold transition border border-amber-200 cursor-pointer">Паспорт</button>
+                  <a href="${c.patentUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(c.name)}" class="block text-center py-2.5 bg-[#071518] hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition">Реестр ↗</a>
+                  <a href="${c.domainUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(c.domainName)}" class="block text-center py-2.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold transition">Домен .RU ↗</a>
                 </div>
               </div>
             </div>
@@ -1857,24 +2034,15 @@
         const a = document.getElementById('cm-name-a').value.trim();
         const b = document.getElementById('cm-name-b').value.trim();
         const c = document.getElementById('cm-name-c').value.trim();
-
         if (!a || !b) return this.showToast('Введите минимум два слова');
-
-        const names = [a, b, c].filter(Boolean);
-        const scored = names.map(n => NamingScorer.score(n));
-        scored.sort((x, y) => y.totalIndex - x.totalIndex);
+        const scored = [a, b, c].filter(Boolean).map(n => NamingScorer.score(n)).sort((x, y) => y.totalIndex - x.totalIndex);
         const winner = scored[0];
-
-        const container = document.getElementById('cm-result-container');
-        container.innerHTML = `
+        document.getElementById('cm-result-container').innerHTML = `
           <div class="app-card p-5 mb-5 border-amber-200 bg-amber-50/50 rounded-2xl">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Лидер сравнения</span>
             <div class="text-xl font-black text-slate-950 mt-0.5">«${escapeHtml(winner.name)}» — ${winner.totalIndex} баллов</div>
-            <p class="text-xs text-slate-600 mt-1">
-              ${winner.humanSound.summary} · ${winner.patentPurity.label}.
-            </p>
+            <p class="text-xs text-slate-600 mt-1">${winner.humanSound.summary} · ${winner.patentPurity.label}.</p>
           </div>
-
           <div class="app-card p-5 overflow-x-auto rounded-2xl border border-slate-200">
             <table class="w-full text-left text-xs">
               <thead>
@@ -1884,50 +2052,40 @@
                 </tr>
               </thead>
               <tbody class="divide-y border-slate-100 text-slate-800">
-                <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">Индекс силы имени</td>
-                  ${scored.map(item => `<td class="py-2.5 font-bold text-amber-600 text-sm">${item.totalIndex}/100</td>`).join('')}
-                </tr>
-                <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">Длина (закон Миллера 7±2)</td>
-                  ${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.clean.length} букв</td>`).join('')}
-                </tr>
-                <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">Стратегия и ст. 1483 ГК РФ</td>
-                  ${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.patentPurity.label}</td>`).join('')}
-                </tr>
-                <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">Характер звучания</td>
-                  ${scored.map(item => `<td class="py-2.5 text-slate-800 font-medium">${item.humanSound.summary}</td>`).join('')}
-                </tr>
-                <tr>
-                  <td class="py-2.5 text-slate-500 font-medium">База Роспатента</td>
-                  ${scored.map(item => `<td class="py-2.5"><a href="${item.patentUrl}" target="_blank" rel="noopener" class="text-amber-700 hover:underline font-bold">Проверить ↗</a></td>`).join('')}
-                </tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Индекс силы имени</td>${scored.map(item => `<td class="py-2.5 font-bold text-amber-600 text-sm">${item.totalIndex}/100</td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Длина (закон Миллера 7±2)</td>${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.clean.length} букв</td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Стратегия и ст. 1483 ГК РФ</td>${scored.map(item => `<td class="py-2.5 font-semibold text-slate-800">${item.patentPurity.label}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Закон о языке (ФЗ № 53-ФЗ)</td>${scored.map(item => `<td class="py-2.5 font-semibold ${item.law53Status.ok ? 'text-emerald-700' : 'text-rose-700'}">${item.law53Status.ok ? 'Соответствует' : 'Есть риск'}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Характер звучания</td>${scored.map(item => `<td class="py-2.5 text-slate-800 font-medium">${item.humanSound.summary}</td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Домен .RU</td>${scored.map(item => `<td class="py-2.5"><a href="${item.domainUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(item.domainName)}" class="font-mono text-[11px] text-emerald-700 hover:underline font-bold">${item.domainName} ↗</a></td>`).join('')}</tr>
+                <tr><td class="py-2.5 text-slate-500 font-medium">Реестр знаков</td>${scored.map(item => `<td class="py-2.5"><a href="${item.patentUrl}" target="_blank" rel="noopener" data-copy-query="${escapeHtml(item.name)}" class="text-amber-700 hover:underline font-bold">Проверить ↗</a></td>`).join('')}</tr>
               </tbody>
             </table>
           </div>
         `;
       }
 
-      openMockup(c) {
+      openMockup(rawItem) {
+        const c = this.ensureFullScored(rawItem);
         if (!c) return;
+        this.currentMockItem = c;
         document.getElementById('preview-modal').classList.remove('hidden');
         document.getElementById('preview-sign-name').textContent = c.name;
-        
         document.getElementById('preview-tg-name').textContent = c.name;
         document.getElementById('preview-tg-avatar').textContent = (c.clean[0] || 'К').toUpperCase();
         document.getElementById('preview-tg-avatar').style.background = c.palette[0] ? c.palette[0].hex : '#F59E0B';
         document.getElementById('preview-tg-slogan').textContent = `«${c.slogan || 'Официальный канал проекта'}». ${c.expectation}.`;
-        
-        document.getElementById('preview-search-domain').textContent = c.translitStr.toLowerCase() + '.ru';
+        document.getElementById('preview-search-domain').textContent = c.domainName;
         document.getElementById('preview-search-title').textContent = c.name + ' — Официальный сайт';
         document.getElementById('preview-search-desc').textContent = `${c.slogan || c.expectation}. Официальное представительство.`;
+        document.getElementById('preview-phone-spelling').textContent = c.dictation.spelled;
+        document.getElementById('preview-phone-note').textContent = c.dictation.detail;
+        document.getElementById('preview-speak-btn').onclick = () => window.speakRussianWord(c.name);
         this.switchPreviewEnv('sign');
       }
 
       switchPreviewEnv(env) {
-        ['tg', 'search', 'sign'].forEach(e => {
+        ['tg', 'search', 'sign', 'phone'].forEach(e => {
           document.getElementById(`env-btn-${e}`).classList.remove('active');
           document.getElementById(`preview-view-${e}`).classList.add('hidden');
         });
@@ -1936,6 +2094,9 @@
       }
 
       bindCardEvents() {
+        document.querySelectorAll('.btn-speak').forEach(b => {
+          b.onclick = (e) => { e.stopPropagation(); window.speakRussianWord(e.currentTarget.dataset.speakWord); };
+        });
         document.querySelectorAll('.btn-fav').forEach(b => {
           b.onclick = (e) => {
             const item = this.getItemByRef(e.currentTarget.dataset.list, e.currentTarget.dataset.idx);
@@ -1948,19 +2109,20 @@
           };
         });
         document.querySelectorAll('.btn-mockup').forEach(b => {
-          b.onclick = (e) => {
-            const item = this.getItemByRef(e.currentTarget.dataset.list, e.currentTarget.dataset.idx);
-            this.openMockup(item);
-          };
+          b.onclick = (e) => this.openMockup(this.getItemByRef(e.currentTarget.dataset.list, e.currentTarget.dataset.idx));
         });
         document.querySelectorAll('.btn-passport').forEach(b => {
-          b.onclick = (e) => {
-            const item = this.getItemByRef(e.currentTarget.dataset.list, e.currentTarget.dataset.idx);
-            this.openPassport(item);
-          };
+          b.onclick = (e) => this.openPassport(this.getItemByRef(e.currentTarget.dataset.list, e.currentTarget.dataset.idx));
         });
         document.querySelectorAll('.btn-to-compare').forEach(b => {
           b.onclick = (e) => this.sendToCompare(e.currentTarget.dataset.compareName);
+        });
+        document.querySelectorAll('[data-probe-domain]').forEach(el => {
+          const dom = el.dataset.probeDomain;
+          probeRuDomain(dom).then(st => {
+            if (st && st !== 'unknown') applyDomainBadge(el, st);
+            else el.remove();
+          });
         });
       }
 
@@ -1969,16 +2131,17 @@
         if (!this.favorites.length) {
           cont.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs">Шорт-лист пока пуст. Отмечайте звездочкой понравившиеся варианты.</div>';
         } else {
-          cont.innerHTML = this.favorites.map((c, i) => this.renderCard(c, i, 'fav')).join('');
+          cont.innerHTML = this.favorites.map((c, i) => this.renderCard(this.ensureFullScored(c), i, 'fav')).join('');
           this.bindCardEvents();
         }
       }
 
       exportCSV() {
         if (!this.favorites.length) return this.showToast('Шорт-лист пуст');
-        let csv = '\uFEFFИмя;Балл;Модель;Слоган;Ожидание;Регистрация;Класс МКТУ;Сайт\n';
-        this.favorites.forEach(it => {
-          csv += `"${it.name}";"${it.totalIndex}";"${it.patentPurity.strategyLabel}";"${it.slogan}";"${it.expectation}";"${it.patentPurity.label}";"${it.mktuInfo.code}";"${it.translitStr.toLowerCase()}.ru"\n`;
+        let csv = '\uFEFFИмя;Балл;Модель;Слоган;Ассоциация;Регистрация;ФЗ 53-ФЗ;Класс МКТУ;Сайт\n';
+        this.favorites.forEach(rawIt => {
+          const it = this.ensureFullScored(rawIt);
+          csv += `"${it.name}";"${it.totalIndex}";"${it.patentPurity.strategyLabel}";"${it.slogan}";"${it.expectation}";"${it.patentPurity.label}";"${it.law53Status.ok ? 'Соответствует' : 'Риск'}";"${it.mktuInfo.code}";"${it.domainName}"\n`;
         });
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
@@ -1994,29 +2157,54 @@
           if (btn) btn.onclick = () => this.switchTab(t);
         });
 
-        document.getElementById('cr-submit-btn').onclick = () => this.handleGen();
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('a[data-copy-query]');
+          if (link && link.dataset.copyQuery) {
+            const q = link.dataset.copyQuery;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(q).catch(() => {});
+            }
+            this.showToast(`«${q}» скопировано — открываем проверку`);
+          }
+        });
+
+        const submitBtn = document.getElementById('cr-submit-btn');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('disabled');
+          submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.handleGen();
+          });
+        }
+
+        ['cr-keyword', 'cr-industry', 'cr-positioning'].forEach(id => {
+          const inp = document.getElementById(id);
+          if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.handleGen(); });
+        });
+
+        document.getElementById('cr-reset-history-btn').onclick = () => {
+          this.shownNamesHistory.clear();
+          document.getElementById('cr-btn-text').textContent = 'Сгенерировать 8 названий';
+          document.getElementById('cr-reset-history-btn').classList.add('hidden');
+          this.showToast('История повторов очищена');
+        };
         document.getElementById('cr-formula-btn').onclick = () => this.generatePhonemeMatrix();
         document.getElementById('an-submit-btn').onclick = () => this.handleAnalyze();
+        ['an-name', 'an-industry'].forEach(id => document.getElementById(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') this.handleAnalyze(); }));
         document.getElementById('cm-submit-btn').onclick = () => this.handleComparison();
+        ['cm-name-a', 'cm-name-b', 'cm-name-c'].forEach(id => document.getElementById(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') this.handleComparison(); }));
         document.getElementById('btn-export-csv').onclick = () => this.exportCSV();
 
-        // Управление API-ключом
         const apiPanel = document.getElementById('api-settings-panel');
         const apiInput = document.getElementById('api-key-input');
-        document.getElementById('btn-api-settings').onclick = () => {
-          apiInput.value = getApiKey();
-          apiPanel.classList.toggle('hidden');
-        };
+        document.getElementById('btn-api-settings').onclick = () => { apiInput.value = getApiKey(); apiPanel.classList.toggle('hidden'); };
         document.getElementById('btn-close-api-settings').onclick = () => apiPanel.classList.add('hidden');
+        document.getElementById('btn-test-api-key').onclick = () => this.testApiConnection();
         document.getElementById('btn-save-api-key').onclick = () => {
           const val = apiInput.value.trim();
-          if (val) {
-            localStorage.setItem('kluch_proxyapi_key', val);
-            this.showToast('Новый ключ сохранён в браузере');
-          } else {
-            localStorage.removeItem('kluch_proxyapi_key');
-            this.showToast('Возвращён базовый ключ');
-          }
+          if (val) { localStorage.setItem('kluch_proxyapi_key', val); this.showToast('Новый ключ сохранён'); }
+          else { localStorage.removeItem('kluch_proxyapi_key'); this.showToast('Возвращён базовый ключ'); }
           apiPanel.classList.add('hidden');
         };
 
@@ -2027,41 +2215,46 @@
             document.getElementById('cr-industry').value = 'прокат строительных вышек и кранов';
             document.getElementById('cr-positioning').value = 'мощный, основательный, промышленный';
             document.getElementById('cr-mktu').value = '37';
-          }
-          if (t === 'tech') {
+          } else if (t === 'tech') {
             document.getElementById('cr-keyword').value = 'безопасность, точность, скорость, защита';
             document.getElementById('cr-industry').value = 'финтех и облачные сервисы';
             document.getElementById('cr-positioning').value = 'технологичный, строгий, надежный';
             document.getElementById('cr-mktu').value = '42';
-          }
-          if (t === 'dental') {
+          } else if (t === 'dental') {
             document.getElementById('cr-keyword').value = 'здоровье, сияние, уверенность, эстетика';
             document.getElementById('cr-industry').value = 'стоматология и клиника';
             document.getElementById('cr-positioning').value = 'эстетичный, мягкий, премиальный';
             document.getElementById('cr-mktu').value = '44';
-          }
-          if (t === 'coffee') {
+          } else if (t === 'coffee') {
             document.getElementById('cr-keyword').value = 'кофе, тепло, ритуал, вкус';
             document.getElementById('cr-industry').value = 'спешелти-кофейня';
             document.getElementById('cr-positioning').value = 'крафтовый, теплый, уютный';
             document.getElementById('cr-mktu').value = '43';
-          }
-          if (t === 'social') {
+          } else if (t === 'social') {
             document.getElementById('cr-keyword').value = 'забота, поддержка, объединение, помощь';
             document.getElementById('cr-industry').value = 'волонтёрский и молодёжный центр';
             document.getElementById('cr-positioning').value = 'мягкий, открытый, заботливый';
             document.getElementById('cr-mktu').value = '41';
           }
+          this.shownNamesHistory.clear();
+          document.getElementById('cr-btn-text').textContent = 'Сгенерировать 8 названий';
           this.showToast('Параметры заполнены');
         });
 
         document.getElementById('btn-close-preview').onclick = () => document.getElementById('preview-modal').classList.add('hidden');
         document.getElementById('btn-close-passport').onclick = () => document.getElementById('passport-modal').classList.add('hidden');
-
-        ['sign', 'tg', 'search'].forEach(env => {
+        ['preview-modal', 'passport-modal'].forEach(id => {
+          document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) e.target.classList.add('hidden'); });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.getElementById('preview-modal').classList.add('hidden');
+            document.getElementById('passport-modal').classList.add('hidden');
+          }
+        });
+        ['sign', 'tg', 'search', 'phone'].forEach(env => {
           document.getElementById(`env-btn-${env}`).onclick = () => this.switchPreviewEnv(env);
         });
-
         document.getElementById('btn-clear-favorites').onclick = () => {
           this.favorites = [];
           localStorage.removeItem('nl_favorites');
@@ -2072,26 +2265,18 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function bootKluchApp() {
       switchSampleWord('atlant');
       setBattleCategory('build');
-      new UIController();
-    });
+      window.kluchApp = new UIController();
+      window.runKluchGen = function() {
+        if (window.kluchApp) window.kluchApp.handleGen();
+      };
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootKluchApp);
+    else bootKluchApp();
   })();
 </script>
-
 </body>
 </html>
-'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content.strip() + "\n")
-
-# Быстрая проверка целостности файла
-with open("index.html", "r", encoding="utf-8") as f:
-    text = f.read()
-
-assert "</html>" in text
-assert text.count("<script>") == text.count("</script>")
-assert "google/gemini-2.5-flash" in text
-print("OK! index.html generated, size:", len(text), "bytes")
